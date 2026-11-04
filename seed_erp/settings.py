@@ -26,9 +26,20 @@ if not ALLOWED_HOSTS:
     ALLOWED_HOSTS = ['*']  # local dev fallback
 ALLOWED_HOSTS += ['nowsheraseed.onrender.com', 'localhost', '127.0.0.1']
 
-CSRF_TRUSTED_ORIGINS = [
-    'https://nowsheraseed.onrender.com',
-]
+_csrf_env = os.environ.get('CSRF_TRUSTED_ORIGINS', '')
+CSRF_TRUSTED_ORIGINS = [c.strip() for c in _csrf_env.split(',') if c.strip()]
+if not CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS = [
+        'https://nowsheraseed.onrender.com',
+        'http://localhost',
+        'http://127.0.0.1',
+    ]
+for host in ALLOWED_HOSTS:
+    if host and host != '*':
+        if not host.startswith(('http://', 'https://')):
+            CSRF_TRUSTED_ORIGINS.append(f'http://{host}')
+            CSRF_TRUSTED_ORIGINS.append(f'https://{host}')
+CSRF_TRUSTED_ORIGINS = list(set(CSRF_TRUSTED_ORIGINS))
 
 # Application definition
 INSTALLED_APPS = [
