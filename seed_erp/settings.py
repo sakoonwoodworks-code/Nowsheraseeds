@@ -119,8 +119,23 @@ WSGI_APPLICATION = 'seed_erp.wsgi.application'
 import dj_database_url  # noqa: E402
 
 _database_url = os.environ.get('DATABASE_URL', '')
+_db_name = os.environ.get('DB_NAME', '')
 
-if _database_url:
+if _db_name:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': _db_name,
+            'USER': os.environ.get('DB_USER', ''),
+            'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+            'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
+            'PORT': os.environ.get('DB_PORT', '3306'),
+            'OPTIONS': {
+                'charset': 'utf8mb4',
+            }
+        }
+    }
+elif _database_url:
     DATABASES = {
         'default': dj_database_url.parse(
             _database_url,

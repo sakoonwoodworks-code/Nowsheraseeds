@@ -3,6 +3,24 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 
+// Optional database connection for Hostinger MySQL
+let db = null;
+try {
+    db = require('./config/database');
+    if (process.env.DB_NAME && process.env.DB_USER) {
+        db.getConnection()
+            .then(conn => {
+                console.log(`✅ Connected to Hostinger MySQL Database: ${process.env.DB_NAME}`);
+                conn.release();
+            })
+            .catch(err => {
+                console.warn(`⚠️ Hostinger MySQL connection notice: ${err.message}`);
+            });
+    }
+} catch (e) {
+    console.log('ℹ️ Running in standalone static server mode.');
+}
+
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = __dirname;
 
@@ -25,8 +43,20 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-    const parsedUrl = url.parse(req.url);
+    const parsedUrl = url.parse(req.url, true);
     let pathname = decodeURIComponent(parsedUrl.pathname);
+
+    // Health check endpoint
+    if (pathname === '/api/health') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+            status: 'online',
+            company: 'Nowshera Seeds Corporation',
+            database: process.env.DB_NAME ? 'configured' : 'standalone',
+            timestamp: new Date().toISOString()
+        }));
+        return;
+    }
 
     // Default to index.html for root
     if (pathname === '/' || pathname === '') {

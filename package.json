@@ -7,6 +7,9 @@
     "start": "node server.js",
     "build": "echo 'Build complete'"
   },
+  "dependencies": {
+    "mysql2": "^3.11.5"
+  },
   "engines": {
     "node": ">=18.0.0"
   },
