@@ -24,7 +24,13 @@ _allowed_hosts_env = os.environ.get('ALLOWED_HOSTS', '')
 ALLOWED_HOSTS = [h.strip() for h in _allowed_hosts_env.split(',') if h.strip()]
 if not ALLOWED_HOSTS:
     ALLOWED_HOSTS = ['*']  # local dev fallback
-ALLOWED_HOSTS += ['nowsheraseed.onrender.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS += [
+    'nowsheraseed.onrender.com',
+    'nowsheraseeds.com',
+    'www.nowsheraseeds.com',
+    'localhost',
+    '127.0.0.1',
+]
 
 _csrf_env = os.environ.get('CSRF_TRUSTED_ORIGINS', '')
 CSRF_TRUSTED_ORIGINS = [c.strip() for c in _csrf_env.split(',') if c.strip()]
