@@ -1,15 +1,17 @@
 import json
 from datetime import timedelta
 from decimal import Decimal
+from django.core.exceptions import PermissionDenied
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
 from django.views import View
 from django.utils import timezone
-from django.db.models import Sum, Count, Q
+from django.db.models import Sum, Count, Q, Avg
 from django.http import JsonResponse
 
-from .models import WebsiteInquiry
+from .models import WebsiteInquiry, WebsiteFeedback
 
 from apps.sales.models import SalesInvoice, SalesItem
 from apps.purchases.models import PurchaseInvoice
@@ -643,11 +645,19 @@ class PublicWebsiteView(View):
             }
         ]
 
+        published_feedback = WebsiteFeedback.objects.filter(status='Published')
+        average_rating = published_feedback.aggregate(avg=Avg('rating'))['avg']
+
         context = {
             'company': company,
             'active_db_seeds': active_db_seeds,
             'crop_types': crop_types,
             'catalog': catalog,
+            'published_feedback': published_feedback[:6],
+            'feedback_count': published_feedback.count(),
+            'feedback_average': round(average_rating, 1) if average_rating else None,
+            'feedback_full_stars': range(int(round(average_rating))) if average_rating else range(0),
+            'feedback_empty_stars': range(5 - int(round(average_rating))) if average_rating else range(0),
         }
         return render(request, self.template_name, context)
 
@@ -769,6 +779,124 @@ class InquiryListView(LoginRequiredMixin, View):
             'status_choices': WebsiteInquiry.STATUS_CHOICES,
         }
         return render(request, self.template_name, context)
+
+
+class WebsiteFeedbackCreateView(View):
+    """Stores customer feedback submitted from the public website.
+
+    Feedback is moderated: it is only displayed once a staff member marks it
+    as Published inside the ERP.
+    """
+
+    def post(self, request):
+        base_url = reverse('website')
+        feedback_anchor = base_url + '#feedback-form'
+
+        # Honeypot: real customers never fill this hidden field.
+        if request.POST.get('company_website'):
+            return redirect(feedback_anchor)
+
+        name = (request.POST.get('name') or '').strip()[:200]
+        message = (request.POST.get('message') or '').strip()[:2000]
+        phone = (request.POST.get('phone') or '').strip()[:50]
+        district = (request.POST.get('district') or '').strip()[:120]
+        crop_interest = (request.POST.get('crop_interest') or '').strip()[:200]
+
+        try:
+            rating = int(request.POST.get('rating') or 5)
+        except (TypeError, ValueError):
+            rating = 5
+        rating = min(5, max(1, rating))
+
+        if not name or len(message) < 10:
+            return redirect(base_url + '?feedback=incomplete#feedback-form')
+
+        # Light throttle to discourage spam bursts.
+        now_ts = int(timezone.now().timestamp())
+        last_ts = request.session.get('last_feedback_ts')
+        if last_ts and now_ts - int(last_ts) < 20:
+            return redirect(base_url + '?feedback=slow#feedback-form')
+
+        WebsiteFeedback.objects.create(
+            name=name,
+            phone=phone,
+            district=district,
+            crop_interest=crop_interest,
+            rating=rating,
+            message=message,
+            status='New',
+        )
+        request.session['last_feedback_ts'] = now_ts
+
+        return redirect(base_url + '?feedback=thanks#feedback-form')
+
+
+class FeedbackListView(LoginRequiredMixin, View):
+    """Staff view to review, publish, hide and delete website feedback."""
+
+    template_name = 'dashboard/feedback_list.html'
+
+    def get(self, request):
+        query = request.GET.get('q', '').strip()
+        status_filter = request.GET.get('status', '').strip()
+
+        feedback_items = WebsiteFeedback.objects.all()
+
+        if query:
+            feedback_items = feedback_items.filter(
+                Q(feedback_no__icontains=query) |
+                Q(name__icontains=query) |
+                Q(district__icontains=query) |
+                Q(crop_interest__icontains=query) |
+                Q(message__icontains=query)
+            )
+
+        if status_filter and status_filter != 'All':
+            feedback_items = feedback_items.filter(status=status_filter)
+
+        context = {
+            'feedback_items': feedback_items,
+            'query': query,
+            'status_filter': status_filter,
+            'status_choices': WebsiteFeedback.STATUS_CHOICES,
+            'all_count': WebsiteFeedback.objects.count(),
+            'new_count': WebsiteFeedback.objects.filter(status='New').count(),
+            'published_count': WebsiteFeedback.objects.filter(status='Published').count(),
+            'hidden_count': WebsiteFeedback.objects.filter(status='Hidden').count(),
+        }
+        return render(request, self.template_name, context)
+
+
+class FeedbackUpdateStatusView(LoginRequiredMixin, View):
+    """Publishes, hides or resets a feedback entry."""
+
+    def post(self, request, pk):
+        item = get_object_or_404(WebsiteFeedback, pk=pk)
+        new_status = request.POST.get('status', item.status).strip()
+
+        if new_status in dict(WebsiteFeedback.STATUS_CHOICES):
+            item.status = new_status
+            item.save(update_fields=['status', 'updated_at'])
+            messages.success(
+                request,
+                f"Feedback {item.feedback_no} is now '{item.get_status_display()}'."
+            )
+        else:
+            messages.error(request, "Invalid feedback status.")
+        return redirect('dashboard:feedback_list')
+
+
+class FeedbackDeleteView(LoginRequiredMixin, View):
+    """Deletes a feedback entry permanently (administrators only)."""
+
+    def post(self, request, pk):
+        if not request.user.is_admin():
+            raise PermissionDenied
+        item = get_object_or_404(WebsiteFeedback, pk=pk)
+        feedback_no = item.feedback_no
+        item.delete()
+        messages.info(request, f"Feedback {feedback_no} has been deleted.")
+        return redirect('dashboard:feedback_list')
 
 
 class InquiryUpdateStatusView(LoginRequiredMixin, View):

@@ -327,12 +327,32 @@
         });
     });
 
-    /* ---------------- Simple contact form enhancement ---------------- */
-    var phoneField = document.getElementById('inquiryPhone');
-    if (phoneField) {
+    /* ---------------- Simple form enhancements ---------------- */
+    ['inquiryPhone', 'feedbackPhone'].forEach(function (id) {
+        var phoneField = document.getElementById(id);
+        if (!phoneField) return;
         phoneField.addEventListener('input', function () {
             var cleaned = phoneField.value.replace(/[^\d+\-\s()]/g, '');
             if (cleaned !== phoneField.value) phoneField.value = cleaned;
         });
+    });
+
+    /* ---------------- Star rating ---------------- */
+    var ratingInputs = document.querySelectorAll('.rating-stars input[name="rating"]');
+    var ratingHint = document.getElementById('ratingHint');
+
+    function updateRatingHint(value) {
+        if (ratingHint) ratingHint.textContent = value + ' out of 5';
+    }
+
+    ratingInputs.forEach(function (input) {
+        input.addEventListener('change', function () {
+            updateRatingHint(input.value);
+        });
+    });
+
+    if (ratingInputs.length) {
+        var checkedRating = document.querySelector('.rating-stars input[name="rating"]:checked');
+        if (checkedRating) updateRatingHint(checkedRating.value);
     }
 })();

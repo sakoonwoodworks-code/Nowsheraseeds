@@ -2377,6 +2377,226 @@ ol {
     stroke-width: 2.5;
 }
 
+/* ---------- Feedback form ---------- */
+.feedback-form-card {
+    margin-top: clamp(30px, 4vw, 48px);
+    padding: clamp(24px, 3.4vw, 40px);
+    border-radius: var(--radius-xl);
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.feedback-form-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.feedback-form-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--gold-100);
+    border: 1px solid rgba(216, 160, 60, 0.3);
+    color: var(--gold-600);
+    flex-shrink: 0;
+}
+
+.feedback-form-icon .icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    stroke: none;
+}
+
+.feedback-form-head h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--forest-950);
+    margin-bottom: 5px;
+}
+
+.feedback-form-head p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 74ch;
+}
+
+.feedback-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.feedback-alert .icon {
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    flex-shrink: 0;
+    stroke-width: 2;
+}
+
+.feedback-alert strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 800;
+    margin-bottom: 1px;
+}
+
+.feedback-alert--success {
+    background: var(--green-50);
+    border: 1px solid #c8e9d9;
+    color: var(--forest-800);
+}
+
+.feedback-alert--success .icon {
+    color: var(--green-600);
+}
+
+.feedback-alert--error {
+    background: #fdf1ef;
+    border: 1px solid #f3cfc8;
+    color: #8a2f22;
+}
+
+.feedback-alert--error .icon {
+    color: #b23b2b;
+}
+
+.feedback-alert--info {
+    background: var(--cream-100);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+}
+
+.feedback-alert--info .icon {
+    color: var(--gold-600);
+}
+
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.field__label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.rating-stars {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 2px 0;
+}
+
+.rating-stars input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rating-stars label {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #d7d1c1;
+    transition: color 0.15s var(--ease), transform 0.15s var(--ease);
+}
+
+.rating-stars label .icon {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+    stroke: none;
+}
+
+.rating-stars label:hover {
+    transform: translateY(-1px);
+}
+
+.rating-stars input:checked ~ label {
+    color: var(--gold-500);
+}
+
+.rating-stars:hover input:checked ~ label {
+    color: #d7d1c1;
+}
+
+.rating-stars label:hover,
+.rating-stars label:hover ~ label {
+    color: var(--gold-500);
+}
+
+.rating-stars input:focus-visible + label {
+    outline: 2px solid var(--green-600);
+    outline-offset: 2px;
+}
+
+.rating-hint {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold-600);
+}
+
+.feedback-form-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-soft);
+}
+
+.feedback-form-foot .btn {
+    min-width: 210px;
+}
+
+.feedback-form-foot .form-note {
+    margin-top: 0;
+    text-align: left;
+    justify-content: flex-start;
+    font-size: 0.75rem;
+}
+
+.feedback-stars .icon.is-empty {
+    color: #d7d1c1;
+}
+
 /* ---------- FAQ ---------- */
 .faq-grid {
     display: grid;
@@ -3088,6 +3308,20 @@ a.contact-card:hover {
 
     .feedback-cards {
         grid-template-columns: 1fr;
+    }
+
+    .feedback-form-head {
+        gap: 12px;
+    }
+
+    .feedback-form-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .rating-stars label {
+        width: 32px;
+        height: 32px;
     }
 
     .footer__grid {
