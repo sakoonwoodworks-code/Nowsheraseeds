@@ -2,17 +2,18 @@
   "name": "nowsheraseed",
   "version": "1.0.0",
   "description": "Nowshera Seeds Corporation - Certified High-Yield Agricultural Seeds",
-  "main": "index.html",
+  "main": "server.js",
   "scripts": {
-    "start": "npx serve -s . -l 3000",
-    "build": "echo 'Static website ready for deployment'"
+    "start": "node server.js",
+    "build": "echo 'Build complete'"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "keywords": [
     "seeds",
     "agriculture",
-    "pakistan",
-    "cotton",
-    "wheat"
+    "pakistan"
   ],
   "author": "Nowshera Seeds Corporation",
   "license": "ISC"
