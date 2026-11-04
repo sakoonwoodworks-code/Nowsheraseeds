@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer Feedback{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="fas fa-star text-success me-2"></i> Customer Feedback</h4>
+        <p class="text-muted small mb-0">Reviews submitted from the public website. Publish an entry to show it on the website.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'website' %}#feedback-form" target="_blank" class="btn btn-primary fw-semibold">
+            <i class="fas fa-globe me-1"></i> Open Website Form
+        </a>
+    </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="card-custom p-3 border-start border-4 border-primary h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-muted fw-bold">TOTAL FEEDBACK</small>
+                    <h3 class="fw-bold text-primary mb-0 font-monospace">{{ all_count }}</h3>
+                </div>
+                <div class="p-3 bg-primary bg-opacity-10 text-primary rounded-circle">
+                    <i class="fas fa-comments fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card-custom p-3 border-start border-4 border-danger h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-muted fw-bold">AWAITING REVIEW</small>
+                    <h3 class="fw-bold text-danger mb-0 font-monospace">{{ new_count }}</h3>
+                </div>
+                <div class="p-3 bg-danger bg-opacity-10 text-danger rounded-circle">
+                    <i class="fas fa-bell fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card-custom p-3 border-start border-4 border-success h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-muted fw-bold">PUBLISHED</small>
+                    <h3 class="fw-bold text-success mb-0 font-monospace">{{ published_count }}</h3>
+                </div>
+                <div class="p-3 bg-success bg-opacity-10 text-success rounded-circle">
+                    <i class="fas fa-check-circle fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card-custom p-3 border-start border-4 border-secondary h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-muted fw-bold">HIDDEN</small>
+                    <h3 class="fw-bold text-secondary mb-0 font-monospace">{{ hidden_count }}</h3>
+                </div>
+                <div class="p-3 bg-secondary bg-opacity-10 text-secondary rounded-circle">
+                    <i class="fas fa-eye-slash fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters & Search -->
+<div class="card-custom p-3 mb-4">
+    <form method="GET" class="row g-2 align-items-center">
+        <div class="col-md-5">
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                <input type="text" name="q" value="{{ query }}" class="form-control border-start-0" placeholder="Search by name, district, crop or review text...">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <select name="status" class="form-select" onchange="this.form.submit()">
+                <option value="All" {% if not status_filter or status_filter == 'All' %}selected{% endif %}>All Statuses</option>
+                {% for code, label in status_choices %}
+                <option value="{{ code }}" {% if status_filter == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100 fw-semibold">Filter</button>
+            {% if query or status_filter %}
+            <a href="{% url 'dashboard:feedback_list' %}" class="btn btn-outline-secondary">Reset</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<!-- Feedback Table -->
+<div class="card-custom p-4">
+    <div class="table-responsive">
+        <table class="table table-custom table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Ref #</th>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>District</th>
+                    <th>Crop / Variety</th>
+                    <th>Rating</th>
+                    <th>Feedback</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fb in feedback_items %}
+                <tr>
+                    <td class="fw-bold text-primary font-monospace">{{ fb.feedback_no }}</td>
+                    <td class="small text-muted">{{ fb.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <div class="fw-bold text-dark">{{ fb.name }}</div>
+                        {% if fb.phone %}<div class="small text-muted font-monospace">{{ fb.phone }}</div>{% endif %}
+                    </td>
+                    <td class="small text-muted">{{ fb.district|default:"—" }}</td>
+                    <td>
+                        {% if fb.crop_interest %}
+                        <span class="badge bg-light text-dark border">{{ fb.crop_interest }}</span>
+                        {% else %}
+                        <span class="text-muted small">—</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-nowrap">
+                        <span class="text-warning" title="{{ fb.rating }} out of 5">
+                            {% for _ in fb.filled_stars %}<i class="fas fa-star"></i>{% endfor %}
+                            {% for _ in fb.empty_stars %}<i class="far fa-star text-muted"></i>{% endfor %}
+                        </span>
+                        <span class="small fw-semibold text-muted ms-1">{{ fb.rating }}/5</span>
+                    </td>
+                    <td class="small text-muted" style="max-width: 320px;">
+                        <div title="{{ fb.message }}">{{ fb.message }}</div>
+                    </td>
+                    <td>
+                        {% if fb.status == 'Published' %}
+                            <span class="badge bg-success">Published</span>
+                        {% elif fb.status == 'Hidden' %}
+                            <span class="badge bg-secondary">Hidden</span>
+                        {% else %}
+                            <span class="badge bg-danger">Awaiting review</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end text-nowrap">
+                        {% if fb.status != 'Published' %}
+                        <form method="POST" action="{% url 'dashboard:feedback_update_status' fb.id %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="Published">
+                            <button type="submit" class="btn btn-sm btn-outline-success" title="Publish on website">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </form>
+                        {% endif %}
+                        {% if fb.status != 'Hidden' %}
+                        <form method="POST" action="{% url 'dashboard:feedback_update_status' fb.id %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="Hidden">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary" title="Hide from website">
+                                <i class="fas fa-eye-slash"></i>
+                            </button>
+                        </form>
+                        {% endif %}
+                        {% if user.is_admin %}
+                        <form method="POST" action="{% url 'dashboard:feedback_delete' fb.id %}" class="d-inline" onsubmit="return confirm('Delete feedback {{ fb.feedback_no }}?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="text-center py-5">
+                        <i class="fas fa-comment-slash fs-2 text-muted mb-3 d-block"></i>
+                        <div class="fw-bold text-dark mb-1">No feedback yet</div>
+                        <div class="small text-muted">New reviews submitted from the website will appear here for review.</div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

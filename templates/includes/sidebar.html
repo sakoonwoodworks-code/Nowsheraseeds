@@ -28,6 +28,11 @@
                 {% endif %}
             </span>
         </a>
+        <a href="{% url 'dashboard:feedback_list' %}" title="Website Customer Feedback"
+           class="sidebar-item {% if request.resolver_match.app_name == 'dashboard' and request.resolver_match.url_name == 'feedback_list' %}active{% endif %}">
+            <i class="fas fa-star sidebar-item-icon text-success"></i>
+            <span class="sidebar-item-label">Customer Feedback</span>
+        </a>
         <a href="{% url 'website' %}" target="_blank" title="Public Front-end Website"
            class="sidebar-item text-success">
             <i class="fas fa-globe sidebar-item-icon text-success"></i>
