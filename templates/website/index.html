@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nowshera Seeds Corporation | Certified High-Yield Agricultural Seeds</title>
-    <meta name="description" content="Nowshera Seeds Corporation supplies certified, high-germination wheat, cotton, rice, maize, oilseed, pulse and fodder seeds across Pakistan. FSC&RD registered seed processing from Rahim Yar Khan.">
+    <meta name="description" content="Nowshera Seeds Corporation supplies certified, high-germination cotton, wheat, paddy rice, hybrid corn and mustard seeds across Pakistan. FSC&RD registered seed processing from Rahim Yar Khan.">
     <meta name="theme-color" content="#0a2a20">
     <link rel="canonical" href="https://nowsheraseed.onrender.com/">
 
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Nowshera Seeds Corporation">
     <meta property="og:title" content="Certified Seeds, Engineered for a Better Harvest">
-    <meta property="og:description" content="Certified, lab-tested and traceable seed varieties for wheat, cotton, rice, maize, oilseeds, pulses and fodder. Direct from our processing plant in Rahim Yar Khan.">
+    <meta property="og:description" content="Certified, lab-tested and traceable seed varieties for cotton, wheat, paddy rice, hybrid corn and mustard. Direct from our processing plant in Rahim Yar Khan.">
     <meta property="og:image" content="{% static 'img/hero-wheat.jpg' %}">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -33,7 +33,7 @@
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Nowshera Seeds Corporation",
-      "description": "Certified seed processing, testing and distribution for wheat, cotton, rice, maize, oilseeds, pulses and fodder.",
+      "description": "Certified seed processing, testing and distribution for cotton, wheat, paddy rice, hybrid corn and mustard.",
       "image": "{% static 'img/hero-wheat.jpg' %}",
       "telephone": "+92 303 9796032",
       "email": "chnaeemakram17@gmail.com",
@@ -251,8 +251,8 @@
 
                 <p class="hero__text">
                     Nowshera Seeds Corporation supplies lab-tested, high-germination seed of
-                    <strong>every major crop grown in Pakistan</strong> — from rust-resistant wheat
-                    to hybrid cotton, basmati rice and maize. Processed, graded and sealed at our
+                    <strong>every major crop grown in Pakistan</strong> — from certified high-yielding cotton
+                    and rust-resistant wheat to aromatic paddy, hybrid corn and mustard. Processed, graded and sealed at our
                     own plant in Rahim Yar Khan.
                 </p>
 
@@ -363,18 +363,16 @@
                 {% for cat in catalog %}
                 <button type="button" class="crop-card" data-catalog-filter="{{ cat.slug }}" data-reveal data-reveal-delay="{{ forloop.counter0 }}0">
                     <span class="crop-card__icon">
-                        {% if cat.slug == 'wheat' %}
+                        {% if cat.slug == 'cotton' %}
+                        <svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg>
+                        {% elif cat.slug == 'wheat' %}
                         <svg class="icon" aria-hidden="true"><use href="#i-wheat"></use></svg>
-                        {% elif cat.slug == 'cotton' %}
-                        <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
-                        {% elif cat.slug == 'rice' %}
+                        {% elif cat.slug == 'paddy' or cat.slug == 'rice' %}
                         <svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg>
-                        {% elif cat.slug == 'maize' %}
-                        <svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg>
-                        {% elif cat.slug == 'oilseeds' %}
+                        {% elif cat.slug == 'corn' or cat.slug == 'maize' %}
+                        <svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg>
+                        {% elif cat.slug == 'mustard' or cat.slug == 'oilseeds' %}
                         <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
-                        {% elif cat.slug == 'pulses' %}
-                        <svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg>
                         {% else %}
                         <svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg>
                         {% endif %}
@@ -495,11 +493,15 @@
                 <div class="filter-chips" role="group" aria-label="Filter by crop">
                     <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All crops</button>
                     {% for cat in catalog %}
-                    <button type="button" class="chip" data-filter="{{ cat.slug }}" aria-pressed="false">{{ cat.category }}</button>
+                    <button type="button" class="chip" data-filter="{{ cat.slug }}" aria-pressed="false">{{ cat.category }} ({{ cat.varieties|length }})</button>
                     {% endfor %}
-                    {% if active_db_seeds %}
-                    <button type="button" class="chip" data-filter="live" aria-pressed="false">Live stock</button>
-                    {% endif %}
+                </div>
+                <div class="cotton-subfilters" id="cottonSubfilters" style="display:none; margin-top: 12px; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px;">Cotton Type:</span>
+                    <button type="button" class="chip chip--sub is-active" data-subfilter="all" aria-pressed="true">All Cotton (17)</button>
+                    <button type="button" class="chip chip--sub" data-subfilter="triple-gene" aria-pressed="false">Triple Gene (8)</button>
+                    <button type="button" class="chip chip--sub" data-subfilter="bt" aria-pressed="false">Bt Varieties (5)</button>
+                    <button type="button" class="chip chip--sub" data-subfilter="non-bt" aria-pressed="false">Non-BT (4)</button>
                 </div>
             </div>
 
@@ -512,13 +514,14 @@
                 {% for cat in catalog %}
                     {% for v in cat.varieties %}
                     <article class="catalog-item seed-card"
-                             data-categories="{{ cat.slug }}"
+                             data-categories="{{ cat.slug }}{% if v.sub_type_slug %} {{ v.sub_type_slug }}{% endif %}"
                              data-category="{{ cat.slug }}"
-                             data-query="{{ cat.category }} {{ v.name }} {{ v.variety_code }} {{ v.features }} {{ v.resistance }} {{ v.season }} {{ v.packing }}">
+                             data-sub-type="{{ v.sub_type_slug|default:'' }}"
+                             data-query="{{ cat.category }} {{ v.sub_type|default:'' }} {{ v.name }} {{ v.variety_code }} {{ v.features }} {{ v.resistance }} {{ v.season }} {{ v.packing }}">
                         <div class="seed-card__head">
                             <span class="seed-card__badge">{{ v.badge }}</span>
                             <div class="seed-card__top">
-                                <span class="seed-card__cat">{{ cat.category }}</span>
+                                <span class="seed-card__cat">{{ cat.category }}{% if v.sub_type %} &bull; <strong>{{ v.sub_type }}</strong>{% endif %}</span>
                             </div>
                             <h3 class="seed-card__name">{{ v.name }}</h3>
                             <div class="seed-card__code">{{ v.variety_code }} &bull; {{ v.season }}</div>
@@ -559,58 +562,6 @@
                         </div>
                     </article>
                     {% endfor %}
-                {% endfor %}
-
-                {% for seed in active_db_seeds %}
-                <article class="catalog-item seed-card"
-                         data-categories="live"
-                         data-category="live"
-                         data-query="{{ seed.code }} {{ seed.name }} {{ seed.variety }} {{ seed.crop_type.name }} {{ seed.brand.name|default:'' }} live stock availability">
-                    <div class="seed-card__head">
-                        <span class="seed-card__badge seed-card__badge--live">In stock</span>
-                        <div class="seed-card__top">
-                            <span class="seed-card__cat">{{ seed.crop_type.name|default:"Agricultural seed" }}</span>
-                        </div>
-                        <h3 class="seed-card__name">{{ seed.name }}</h3>
-                        <div class="seed-card__code">{{ seed.code }}{% if seed.variety %} &bull; {{ seed.variety }}{% endif %}</div>
-                    </div>
-                    <div class="seed-card__body">
-                        <dl>
-                            <div class="spec">
-                                <dt>Packaging</dt>
-                                <dd>{{ seed.packing_size }} ({{ seed.weight_kg }} kg)</dd>
-                            </div>
-                            <div class="spec">
-                                <dt>Retail rate</dt>
-                                <dd class="is-positive">PKR {{ seed.retail_price }}</dd>
-                            </div>
-                            <div class="spec">
-                                <dt>Status</dt>
-                                <dd>{{ seed.status }}</dd>
-                            </div>
-                            {% if seed.brand %}
-                            <div class="spec">
-                                <dt>Brand</dt>
-                                <dd>{{ seed.brand.name }}</dd>
-                            </div>
-                            {% endif %}
-                        </dl>
-                        <p class="seed-card__note">
-                            <svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg>
-                            Live inventory from our ERP. Stock is reserved against a confirmed booking.
-                        </p>
-                    </div>
-                    <div class="seed-card__foot">
-                        <a class="seed-card__wa" href="https://wa.me/923039796032?text=Hello%20Nowshera%20Seeds%2C%20I%20would%20like%20to%20confirm%20availability%20of%20{{ seed.name|urlencode }}%20({{ seed.code|urlencode }})." target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp
-                        </a>
-                        <button type="button" class="btn btn--primary btn--sm"
-                                data-inquire="{{ seed.name|escape }}"
-                                data-inquire-detail="{{ seed.code|escape }}">
-                            Book now
-                        </button>
-                    </div>
-                </article>
                 {% endfor %}
             </div>
 
@@ -1287,13 +1238,6 @@
                                     {% endfor %}
                                 </optgroup>
                                 {% endfor %}
-                                {% if active_db_seeds %}
-                                <optgroup label="Live stock from our ERP">
-                                    {% for s in active_db_seeds %}
-                                    <option value="{{ s.name }} ({{ s.code }})">{{ s.name }} — {{ s.code }}</option>
-                                    {% endfor %}
-                                </optgroup>
-                                {% endif %}
                                 <optgroup label="Other" data-custom-group>
                                     <option value="General Seed Inquiry">General seed inquiry</option>
                                     <option value="Advice on variety selection">Advice on variety selection</option>

@@ -1167,7 +1167,7 @@ ol {
 /* ---------- Crop categories ---------- */
 .crops-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
 }
 
@@ -1560,6 +1560,26 @@ ol {
 .chip.is-active {
     background: var(--forest-900);
     border-color: var(--forest-900);
+    color: #fff;
+}
+
+.chip--sub {
+    padding: 6px 14px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #475569;
+}
+
+.chip--sub:hover {
+    border-color: #059669;
+    color: #059669;
+}
+
+.chip--sub.is-active {
+    background: #059669;
+    border-color: #059669;
     color: #fff;
 }
 
