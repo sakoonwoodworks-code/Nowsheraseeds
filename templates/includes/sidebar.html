@@ -14,9 +14,14 @@
         <!-- Dashboard -->
         {% if user.is_admin or perms_map.dashboard %}
         <a href="{% url 'dashboard:home' %}" title="Executive Dashboard"
-           class="sidebar-item {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}">
+           class="sidebar-item {% if request.resolver_match.app_name == 'dashboard' and request.resolver_match.url_name == 'home' %}active{% endif %}">
             <i class="fas fa-chart-pie sidebar-item-icon"></i>
             <span class="sidebar-item-label">Executive Dashboard</span>
+        </a>
+        <a href="{% url 'website' %}" target="_blank" title="Public Front-end Website"
+           class="sidebar-item text-success">
+            <i class="fas fa-globe sidebar-item-icon text-success"></i>
+            <span class="sidebar-item-label">View Public Website <i class="fas fa-external-link-alt ms-1 small" style="font-size: 0.75rem;"></i></span>
         </a>
         {% endif %}
 

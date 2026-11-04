@@ -53,8 +53,14 @@ class Command(BaseCommand):
         admin_user.role = admin_role
         admin_user.save()
 
-        # 4. Set Company ERP base URL for QR codes to public production domain
+        # 4. Set Company Details and ERP base URL for QR codes to public production domain
         company = CompanyProfile.get_instance()
+        company.name = 'NOWSHERA SEED CORPORATION'
+        company.phone = '+92 303 9796032'
+        company.mobile = '+92 303 9796032'
+        company.email = 'chnaeemakram17@gmail.com'
+        company.address = 'Sani Pull, Rahim Yar Khan, Punjab, Pakistan'
+        company.city = 'Rahim Yar Khan'
         company.erp_base_url = 'https://nowsheraseed.onrender.com'
         company.save()
 

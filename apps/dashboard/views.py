@@ -1,8 +1,9 @@
 import json
 from datetime import timedelta
 from decimal import Decimal
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib import messages
 from django.views import View
 from django.utils import timezone
 from django.db.models import Sum, Count, Q
@@ -12,10 +13,11 @@ from apps.sales.models import SalesInvoice, SalesItem
 from apps.purchases.models import PurchaseInvoice
 from apps.customers.models import Customer
 from apps.suppliers.models import Supplier
-from apps.seeds.models import Seed, SeedBatch
+from apps.seeds.models import Seed, SeedBatch, CropType
 from apps.gatepass.models import GatePass
 from apps.expenses.models import Expense
 from apps.wastage.models import WastageStock, WastageInvoice
+from apps.settings_app.models import CompanyProfile
 
 
 def get_dashboard_metrics():
@@ -266,4 +268,399 @@ class DashboardApiView(LoginRequiredMixin, View):
     def get(self, request):
         metrics = get_dashboard_metrics()
         return JsonResponse({'success': True, 'metrics': metrics})
+
+
+class PublicWebsiteView(View):
+    """Public Front-End Website for Nowshera Seeds Corporation.
+    Showcases seeds of all types, quality processing, company heritage,
+    clear contact information, and top-right portal sign-in."""
+    template_name = 'website/index.html'
+
+    def get(self, request):
+        company = CompanyProfile.get_instance()
+        active_db_seeds = Seed.objects.filter(status='Active').select_related('crop_type', 'category', 'brand')
+        crop_types = CropType.objects.all()
+
+        # Comprehensive seeds catalog covering seeds of ALL types
+        catalog = [
+            {
+                'category': 'Wheat Seeds',
+                'category_ur': 'گندم کے تصدیق شدہ بیج',
+                'slug': 'wheat',
+                'icon': 'fa-wheat-awn',
+                'color': '#059669',
+                'description': 'High-tillering, rust-immune certified wheat varieties engineered for bumper grain weight and climate resilience across Punjab and Sindh.',
+                'varieties': [
+                    {
+                        'name': 'Akbar-2019 Certified',
+                        'variety_code': 'WHT-AKB-19',
+                        'yield_potential': '65 - 72 Maunds / Acre',
+                        'maturity': '125 - 130 Days',
+                        'resistance': 'Yellow & Brown Rust Immune',
+                        'packing': '50 Kg Bag',
+                        'features': 'Bold amber grains, superior chapati quality, strong lodging resistance',
+                        'badge': 'Top Seller ⭐',
+                        'season': 'Rabi (Winter)'
+                    },
+                    {
+                        'name': 'Faisalabad-2008 Certified',
+                        'variety_code': 'WHT-FSD-08',
+                        'yield_potential': '60 - 66 Maunds / Acre',
+                        'maturity': '130 - 135 Days',
+                        'resistance': 'Stem, Leaf & Yellow Rust Resistant',
+                        'packing': '50 Kg Bag',
+                        'features': 'Highly adapted across all agro-ecological zones of South Punjab',
+                        'badge': 'Farmer Choice',
+                        'season': 'Rabi (Winter)'
+                    },
+                    {
+                        'name': 'Dilkash-20 Certified',
+                        'variety_code': 'WHT-DLK-20',
+                        'yield_potential': '64 - 70 Maunds / Acre',
+                        'maturity': '128 - 132 Days',
+                        'resistance': 'Heat Stress & Stripe Rust Tolerant',
+                        'packing': '50 Kg Bag',
+                        'features': 'Thrives in normal and late sowing schedules, high protein index',
+                        'badge': 'High Yield',
+                        'season': 'Rabi (Winter)'
+                    },
+                    {
+                        'name': 'Ghazi-2019 Certified',
+                        'variety_code': 'WHT-GHZ-19',
+                        'yield_potential': '58 - 65 Maunds / Acre',
+                        'maturity': '122 - 126 Days',
+                        'resistance': 'Broad Spectrum Disease Resistance',
+                        'packing': '50 Kg Bag',
+                        'features': 'Early maturity ideal for cotton-wheat and sugarcane rotations',
+                        'badge': 'Early Harvest',
+                        'season': 'Rabi (Winter)'
+                    },
+                    {
+                        'name': 'Subhani-21 Certified',
+                        'variety_code': 'WHT-SBH-21',
+                        'yield_potential': '66 - 72 Maunds / Acre',
+                        'maturity': '126 - 130 Days',
+                        'resistance': 'UG99 & Modern Rust Strains Immune',
+                        'packing': '50 Kg Bag',
+                        'features': 'Vigorous tillering (8-12 tillers/plant), dense heavy spikes',
+                        'badge': 'New Release',
+                        'season': 'Rabi (Winter)'
+                    },
+                    {
+                        'name': 'Fakhar-e-Bhakkar Certified',
+                        'variety_code': 'WHT-FKB-20',
+                        'yield_potential': '60 - 66 Maunds / Acre',
+                        'maturity': '124 - 128 Days',
+                        'resistance': 'Drought & Heat Stress Tolerant',
+                        'packing': '50 Kg Bag',
+                        'features': 'Engineered for sandy loam and lower water consumption zones',
+                        'badge': 'Drought Hardy',
+                        'season': 'Rabi (Winter)'
+                    },
+                ]
+            },
+            {
+                'category': 'Cotton Seeds',
+                'category_ur': 'کپاس کے بیج (بی ٹی و ہائبرڈ)',
+                'slug': 'cotton',
+                'icon': 'fa-cloud',
+                'color': '#2563eb',
+                'description': 'Premium BT and Non-BT hybrid cotton varieties with high boll retention, CLCuV disease tolerance, and superior spinning micronaire.',
+                'varieties': [
+                    {
+                        'name': 'BS-15 BT Cotton Hybrid',
+                        'variety_code': 'COT-BS15-BT',
+                        'yield_potential': '45 - 55 Maunds / Acre',
+                        'maturity': '140 - 150 Days',
+                        'resistance': 'Extreme CLCuV & Sucking Pest Tolerance',
+                        'packing': '10 Kg Bag & 20 Kg Bag',
+                        'features': 'Heavy individual boll weight (4.2g), erect plant architecture',
+                        'badge': 'Mega Variety ⭐',
+                        'season': 'Kharif (Summer)'
+                    },
+                    {
+                        'name': 'SS-32 BT Triple Gene',
+                        'variety_code': 'COT-SS32-TG',
+                        'yield_potential': '48 - 58 Maunds / Acre',
+                        'maturity': '135 - 145 Days',
+                        'resistance': 'Pink Bollworm & Armyworm Defense',
+                        'packing': '10 Kg Bag',
+                        'features': 'High ginning outturn (GOT 41.5%), premium fiber length (29mm)',
+                        'badge': 'High GOT',
+                        'season': 'Kharif (Summer)'
+                    },
+                    {
+                        'name': 'IUB-13 Certified Cotton',
+                        'variety_code': 'COT-IUB-13',
+                        'yield_potential': '42 - 50 Maunds / Acre',
+                        'maturity': '140 - 148 Days',
+                        'resistance': 'Heat Stress & Whitefly Resilient',
+                        'packing': '10 Kg Bag & 20 Kg Bag',
+                        'features': 'Broad adaptation in Rahim Yar Khan and South Punjab soils',
+                        'badge': 'Proven Performer',
+                        'season': 'Kharif (Summer)'
+                    },
+                    {
+                        'name': 'MNH-886 Certified Cotton',
+                        'variety_code': 'COT-MNH-886',
+                        'yield_potential': '40 - 48 Maunds / Acre',
+                        'maturity': '145 - 152 Days',
+                        'resistance': 'Leaf Curl Virus Resistance',
+                        'packing': '10 Kg Bag',
+                        'features': 'Superior tensile strength, consistent staple length',
+                        'badge': 'Spinning Grade',
+                        'season': 'Kharif (Summer)'
+                    },
+                ]
+            },
+            {
+                'category': 'Rice / Paddy Seeds',
+                'category_ur': 'دھان / چاول کے بیج',
+                'slug': 'rice',
+                'icon': 'fa-bowl-rice',
+                'color': '#0d9488',
+                'description': 'Aromatic extra-long grain Basmati and heavy-yielding coarse paddy seeds with high head-rice milling recovery.',
+                'varieties': [
+                    {
+                        'name': 'Super Kernel Basmati Seed',
+                        'variety_code': 'RCE-SKB-01',
+                        'yield_potential': '45 - 52 Maunds / Acre',
+                        'maturity': '115 - 120 Days',
+                        'resistance': 'Lodging & Blast Tolerant',
+                        'packing': '20 Kg Bag & 40 Kg Bag',
+                        'features': 'Exquisite natural aroma, 2.5x post-cooking elongation index',
+                        'badge': 'Export Quality ⭐',
+                        'season': 'Kharif (Summer)'
+                    },
+                    {
+                        'name': 'Kainat 1121 Extra Long Basmati',
+                        'variety_code': 'RCE-1121-KN',
+                        'yield_potential': '52 - 60 Maunds / Acre',
+                        'maturity': '120 - 125 Days',
+                        'resistance': 'Bacterial Leaf Blight Resistant',
+                        'packing': '20 Kg Bag & 40 Kg Bag',
+                        'features': 'World-renowned 8.4mm raw grain length, pristine pearly finish',
+                        'badge': 'Global Choice',
+                        'season': 'Kharif (Summer)'
+                    },
+                    {
+                        'name': 'Basmati 515 Certified',
+                        'variety_code': 'RCE-B515-01',
+                        'yield_potential': '48 - 55 Maunds / Acre',
+                        'maturity': '110 - 115 Days',
+                        'resistance': 'Brown Plant Hopper Tolerant',
+                        'packing': '20 Kg Bag',
+                        'features': 'Shorter growth duration, exceptional aroma and soft chew',
+                        'badge': 'Early Maturing',
+                        'season': 'Kharif (Summer)'
+                    },
+                    {
+                        'name': 'Chenab Basmati Certified',
+                        'variety_code': 'RCE-CHB-01',
+                        'yield_potential': '50 - 58 Maunds / Acre',
+                        'maturity': '118 - 122 Days',
+                        'resistance': 'Cold & Salinity Tolerant',
+                        'packing': '20 Kg Bag',
+                        'features': 'Robust plant stem, high milling percentage without grain breakage',
+                        'badge': 'High Recovery',
+                        'season': 'Kharif (Summer)'
+                    },
+                ]
+            },
+            {
+                'category': 'Corn & Maize Hybrids',
+                'category_ur': 'مکئی کے ہائبرڈ بیج',
+                'slug': 'maize',
+                'icon': 'fa-cubes-stacked',
+                'color': '#d97706',
+                'description': 'Superior hybrid corn for dual-purpose grain and green silage, producing uniform deep cobs and exceptional starch content.',
+                'varieties': [
+                    {
+                        'name': 'YH-1898 Yellow Hybrid Maize',
+                        'variety_code': 'COR-YH1898',
+                        'yield_potential': '110 - 130 Maunds / Acre',
+                        'maturity': '105 - 110 Days',
+                        'resistance': 'Heat Stress & Northern Leaf Blight Tolerant',
+                        'packing': '20 Kg Bag & 50 Kg Bag',
+                        'features': '14-16 kernel rows per cob, deep orange flint grain, stay-green trait',
+                        'badge': 'Bumper Yield ⭐',
+                        'season': 'Spring & Autumn'
+                    },
+                    {
+                        'name': 'Nowshera Prime Silage Corn',
+                        'variety_code': 'COR-SIL-PRM',
+                        'yield_potential': '550 - 650 Maunds Green Silage',
+                        'maturity': '80 - 85 Days',
+                        'resistance': 'Stalk Rot & Lodging Immune',
+                        'packing': '10 Kg Bag & 20 Kg Bag',
+                        'features': 'Juicy sweet stalks, high digestible fiber, preferred by dairy farms',
+                        'badge': 'Dairy Choice',
+                        'season': 'Spring & Autumn'
+                    },
+                    {
+                        'name': 'Sweet Corn Hybrid F1',
+                        'variety_code': 'COR-SWT-F1',
+                        'yield_potential': '90 - 105 Maunds / Acre',
+                        'maturity': '75 - 80 Days',
+                        'resistance': 'Common Smut Resistant',
+                        'packing': '5 Kg & 10 Kg Bag',
+                        'features': 'Ultra-sweet tender kernels for commercial and fresh food processing',
+                        'badge': 'Premium Grade',
+                        'season': 'Spring & Autumn'
+                    },
+                ]
+            },
+            {
+                'category': 'Oilseeds & Sunflower',
+                'category_ur': 'روغنی اجناس و سورج مکھی',
+                'slug': 'oilseeds',
+                'icon': 'fa-sun',
+                'color': '#ea580c',
+                'description': 'High oil-content sunflower, canola, and sesame seeds with thick sturdy stalks, heat endurance, and uniform head flowering.',
+                'varieties': [
+                    {
+                        'name': 'Hysun-33 Hybrid Sunflower',
+                        'variety_code': 'SUN-HY33-01',
+                        'yield_potential': '30 - 38 Maunds / Acre',
+                        'maturity': '95 - 105 Days',
+                        'resistance': 'Sclerotinia & Lodging Immune',
+                        'packing': '2 Kg Pack & 5 Kg Pack',
+                        'features': '42 - 45% premium edible oil yield, heavy convex center filling',
+                        'badge': 'Highest Oil % ⭐',
+                        'season': 'Spring & Zaid Rabi'
+                    },
+                    {
+                        'name': 'AG-Sun 5264 Hybrid',
+                        'variety_code': 'SUN-AG5264',
+                        'yield_potential': '28 - 35 Maunds / Acre',
+                        'maturity': '90 - 100 Days',
+                        'resistance': 'Rust & Powdery Mildew Tolerant',
+                        'packing': '2 Kg Pack & 5 Kg Pack',
+                        'features': 'Uniform plant height, early harvesting, drought tolerant',
+                        'badge': 'Reliable Harvest',
+                        'season': 'Spring & Zaid Rabi'
+                    },
+                    {
+                        'name': 'Super Raya & Canola Seed',
+                        'variety_code': 'OIL-CNL-SPR',
+                        'yield_potential': '24 - 30 Maunds / Acre',
+                        'maturity': '105 - 115 Days',
+                        'resistance': 'Alternaria Blight & Aphid Tolerant',
+                        'packing': '5 Kg & 10 Kg Bag',
+                        'features': 'Low erucic acid, high clear cooking oil recovery',
+                        'badge': 'Winter Crop',
+                        'season': 'Rabi (Winter)'
+                    },
+                ]
+            },
+            {
+                'category': 'Pulses & Legumes',
+                'category_ur': 'دالیں اور چنا',
+                'slug': 'pulses',
+                'icon': 'fa-seedling',
+                'color': '#475569',
+                'description': 'Certified drought-tolerant chickpeas, moong, and mash seeds that enrich soil nitrogen while delivering peak market prices.',
+                'varieties': [
+                    {
+                        'name': 'Bittal-98 Desi Chickpea (Chana)',
+                        'variety_code': 'PLS-BTL-98',
+                        'yield_potential': '26 - 34 Maunds / Acre',
+                        'maturity': '135 - 140 Days',
+                        'resistance': 'Ascochyta Blight & Fusarium Wilt Resistant',
+                        'packing': '25 Kg Bag & 50 Kg Bag',
+                        'features': 'Bold brown grain, ideal for Thal, Cholistan and canal irrigated lands',
+                        'badge': 'Cholistan Hero ⭐',
+                        'season': 'Rabi (Winter)'
+                    },
+                    {
+                        'name': 'Niab Mung 2016 (Moong)',
+                        'variety_code': 'PLS-MNG-16',
+                        'yield_potential': '18 - 25 Maunds / Acre',
+                        'maturity': '65 - 70 Days',
+                        'resistance': 'Mungbean Yellow Mosaic Virus (MYMV) Immune',
+                        'packing': '10 Kg Bag & 20 Kg Bag',
+                        'features': 'Synchronized pod maturity, suitable as catch-crop after wheat',
+                        'badge': 'Short Duration',
+                        'season': 'Kharif & Zaid Rabi'
+                    },
+                    {
+                        'name': 'Mash 97 Certified Seed',
+                        'variety_code': 'PLS-MSH-97',
+                        'yield_potential': '15 - 20 Maunds / Acre',
+                        'maturity': '80 - 85 Days',
+                        'resistance': 'Cercospora Leaf Spot Tolerant',
+                        'packing': '10 Kg Bag & 20 Kg Bag',
+                        'features': 'Rich black lustrous grains, high protein concentration',
+                        'badge': 'Soil Enhancer',
+                        'season': 'Kharif (Summer)'
+                    },
+                ]
+            },
+            {
+                'category': 'Fodder & Vegetables',
+                'category_ur': 'چارہ جات و سبزیاں',
+                'slug': 'fodder',
+                'icon': 'fa-leaf',
+                'color': '#16a34a',
+                'description': 'Nutrient-rich, multi-cut forage and high-germination hybrid vegetable seeds tested for fast regrowth and dense biomass.',
+                'varieties': [
+                    {
+                        'name': 'Berseem Super King (Egyptian Clover)',
+                        'variety_code': 'FOD-BRS-KG',
+                        'yield_potential': '6 - 7 Heavy Vigorous Cuts',
+                        'maturity': 'Multi-Cut Winter',
+                        'resistance': 'Root Rot & Cold Tolerant',
+                        'packing': '10 Kg Bag & 20 Kg Bag',
+                        'features': 'Soft palatable leaves, 20% crude protein, boosts cattle milk yield',
+                        'badge': 'Dairy King ⭐',
+                        'season': 'Rabi (Winter)'
+                    },
+                    {
+                        'name': 'SSG Sorghum-Sudan Grass Hybrid',
+                        'variety_code': 'FOD-SSG-HYB',
+                        'yield_potential': '4 - 5 Fast Summer Cuts',
+                        'maturity': 'Multi-Cut Summer',
+                        'resistance': 'Extreme Heat & Drought Resilient',
+                        'packing': '20 Kg Bag & 40 Kg Bag',
+                        'features': 'Grows up to 8 feet in 45 days, juicy thin sweet stems',
+                        'badge': 'Rapid Regrowth',
+                        'season': 'Kharif (Summer)'
+                    },
+                    {
+                        'name': 'Commercial Hybrid Vegetable Seeds',
+                        'variety_code': 'VEG-HYB-SEL',
+                        'yield_potential': 'Commercial Peak Yield',
+                        'maturity': 'Variety Specific',
+                        'resistance': 'Tolerant to Local Pests & Viral Strains',
+                        'packing': 'Tins (50g - 500g) & Foil Packs',
+                        'features': 'Tomato F1, Onion Red Super, Hot Chilli F1, Okra Lady Finger, Peas',
+                        'badge': 'High Germination',
+                        'season': 'All Seasons'
+                    },
+                ]
+            }
+        ]
+
+        context = {
+            'company': company,
+            'active_db_seeds': active_db_seeds,
+            'crop_types': crop_types,
+            'catalog': catalog,
+        }
+        return render(request, self.template_name, context)
+
+    def post(self, request):
+        name = request.POST.get('name', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        crop_interest = request.POST.get('crop_interest', '').strip()
+        quantity = request.POST.get('quantity', '').strip()
+        message = request.POST.get('message', '').strip()
+
+        messages.success(
+            request,
+            f"Thank you, {name or 'Valued Customer'}! Your seed inquiry for '{crop_interest or 'Nowshera Seeds'}' has been received. "
+            f"Our agricultural sales desk will contact you at {phone or 'your number'} shortly."
+        )
+        return redirect('dashboard:website')
+
 

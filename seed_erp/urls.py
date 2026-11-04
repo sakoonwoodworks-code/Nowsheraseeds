@@ -5,11 +5,13 @@ from django.conf.urls.static import static
 from django.views.static import serve
 
 from apps.accounts import views as account_views
+from apps.dashboard.views import PublicWebsiteView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('login/', account_views.UserLoginView.as_view(), name='login'),
     path('select-module/', account_views.SelectModuleView.as_view(), name='select_module'),
+    path('', PublicWebsiteView.as_view(), name='website'),
     path('', include('apps.dashboard.urls')),
     path('accounts/', include('apps.accounts.urls')),
     path('settings/', include('apps.settings_app.urls')),

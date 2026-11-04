@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nowshera Seeds Corporation | Certified High-Yield Agricultural Seeds</title>
+    <meta name="description" content="Nowshera Seeds Corporation is a premier seed company in Pakistan, providing certified wheat, cotton, rice, maize, sunflower, pulses, fodder and vegetable seeds engineered for maximum yield and disease resistance.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/static/icon.ico">
+    <link rel="icon" type="image/png" href="/static/icon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 Pro/Free Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #059669;
+            --primary-dark: #064e3b;
+            --primary-light: #10b981;
+            --accent-gold: #f59e0b;
+            --accent-gold-dark: #d97706;
+            --dark-navy: #0f172a;
+            --light-bg: #f8fafc;
+            --card-border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #334155;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .urdu-font {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            line-height: 1.9;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: #d1fae5;
+            font-size: 0.85rem;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .top-bar a {
+            color: #ecfdf5;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .top-bar a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* ── Main Sticky Navbar ── */
+        .main-navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            padding: 12px 0;
+        }
+        .navbar-brand-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+        .navbar-brand-sub {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .nav-link {
+            font-weight: 600;
+            color: #334155 !important;
+            padding: 8px 16px !important;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-green) !important;
+        }
+
+        /* ── Right Corner Portal Sign In Button ── */
+        .btn-portal-signin {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 9px 24px;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-portal-signin:hover {
+            background: linear-gradient(135deg, #047857 0%, #064e3b 100%);
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.45);
+        }
+
+        /* ── Hero Section ── */
+        .hero-section {
+            position: relative;
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.94) 0%, rgba(15, 23, 42, 0.92) 100%),
+                        url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: #ffffff;
+            padding: 100px 0 120px 0;
+            overflow: hidden;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #6ee7b7;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 22px;
+        }
+        .hero-title .text-accent {
+            color: #34d399;
+            background: linear-gradient(120deg, #34d399 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle {
+            font-size: 1.18rem;
+            line-height: 1.65;
+            color: #e2e8f0;
+            max-width: 640px;
+            margin-bottom: 35px;
+        }
+        .hero-btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            transition: all 0.25s;
+            text-decoration: none;
+        }
+        .hero-btn-primary:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .hero-btn-outline {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(6px);
+            transition: all 0.25s;
+            text-decoration: none;
+        }
+        .hero-btn-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        /* ── Hero Stats Bar ── */
+        .hero-stats-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fbbf24;
+            line-height: 1;
+            font-family: monospace;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+        }
+
+        /* ── Section Styling ── */
+        .section-padding {
+            padding: 90px 0;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-green);
+            background-color: #d1fae5;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 2.35rem;
+            font-weight: 800;
+            color: var(--dark-navy);
+            letter-spacing: -0.5px;
+            margin-bottom: 15px;
+        }
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: #64748b;
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+        }
+
+        /* ── Category Filter Pills ── */
+        .category-pill-btn {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #475569;
+            font-weight: 700;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .category-pill-btn:hover, .category-pill-btn.active {
+            background-color: var(--primary-green);
+            color: #ffffff;
+            border-color: var(--primary-green);
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+        }
+
+        /* ── Seed Product Cards ── */
+        .seed-card {
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        .seed-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.09);
+            border-color: #a7f3d0;
+        }
+        .seed-card-header {
+            padding: 22px 22px 14px 22px;
+            border-bottom: 1px solid #f1f5f9;
+            position: relative;
+        }
+        .seed-badge-custom {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+        .seed-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--dark-navy);
+            margin-bottom: 4px;
+        }
+        .seed-code {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .seed-card-body {
+            padding: 20px 22px;
+            flex-grow: 1;
+        }
+        .seed-spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px dashed #f1f5f9;
+            font-size: 0.88rem;
+        }
+        .seed-spec-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+        .seed-spec-value {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .seed-card-footer {
+            padding: 16px 22px;
+            background-color: #f8fafc;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* ── Quality Process Cards ── */
+        .process-step-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid var(--card-border);
+            height: 100%;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .process-step-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+            box-shadow: 0 14px 28px rgba(5, 150, 105, 0.08);
+        }
+        .process-step-number {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #e2e8f0;
+            font-family: monospace;
+        }
+        .process-icon-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: var(--primary-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+        }
+
+        /* ── About Us Highlights ── */
+        .about-card-contact {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            padding: 32px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .contact-info-item:last-child {
+            border-bottom: none;
+        }
+        .contact-icon-pill {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #ecfdf5;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* ── Inquiry Form Card ── */
+        .inquiry-card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid var(--card-border);
+            padding: 40px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+        }
+        .form-control-custom, .form-select-custom {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .form-control-custom:focus, .form-select-custom:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        /* ── Footer ── */
+        .main-footer {
+            background-color: var(--dark-navy);
+            color: #94a3b8;
+            padding: 70px 0 30px 0;
+            border-top: 4px solid var(--primary-green);
+        }
+        .footer-title {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 22px;
+        }
+        .footer-link {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+            font-size: 0.92rem;
+        }
+        .footer-link:hover {
+            color: #34d399;
+            transform: translateX(4px);
+        }
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.85rem;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: #ffffff;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.1rem;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover {
+            background: #20ba59;
+            color: #ffffff;
+            transform: scale(1.08) translateY(-3px);
+        }
+
+        @media (max-width: 991.98px) {
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── Top Notification & Quick Contact Bar ── -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 col-md-9 text-center text-md-start">
+                    <span class="me-3"><i class="fas fa-phone-alt me-1 text-warning"></i> Call: <a href="tel:+923039796032" class="fw-bold">+92 303 9796032</a></span>
+                    <span class="me-3 d-none d-sm-inline"><i class="fas fa-envelope me-1 text-warning"></i> <a href="mailto:chnaeemakram17@gmail.com">chnaeemakram17@gmail.com</a></span>
+                    <span class="d-none d-lg-inline"><i class="fas fa-map-marker-alt me-1 text-warning"></i> Sani Pull, Rahim Yar Khan, Punjab, Pakistan</span>
+                </div>
+                <div class="col-lg-4 col-md-3 text-center text-md-end">
+                    <span class="badge bg-success-subtle text-success border border-success fw-bold px-2 py-1 me-2">
+                        <i class="fas fa-certificate me-1"></i> FSC&amp;RD Certified
+                    </span>
+                    <a href="https://wa.me/923039796032?text=Hello%20Nowshera%20Seeds%20Corporation,%20I%20am%20interested%20in%20your%20seeds" 
+                       target="_blank" class="fw-bold text-success-emphasis text-decoration-none">
+                        <i class="fab fa-whatsapp me-1 text-success"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Main Navigation Bar with Sign In on Right Corner ── -->
+    <nav class="navbar navbar-expand-lg sticky-top main-navbar">
+        <div class="container">
+            <!-- Brand Logo & Name -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+                <img src="/static/icon.png" width="46" height="46" class="rounded-3 shadow-sm border p-1 bg-white" alt="Nowshera Seeds Corporation" onerror="this.src='/static/icon.ico'">
+                <div>
+                    <div class="navbar-brand-title">NOWSHERA SEEDS <span class="text-success">CORPORATION</span></div>
+                    <div class="navbar-brand-sub">Premium Certified Seeds &bull; Rahim Yar Khan</div>
+                </div>
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarMenu" aria-controls="mainNavbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars-staggered text-dark fs-4"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="mainNavbarMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#seed-catalog">Seed Varieties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#quality-process">Quality Control</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#why-choose-us">Why Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- RIGHT CORNER: SIGN IN TO PORTAL -->
+                <div class="d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0">
+                    {% if user.is_authenticated %}
+                        <div class="dropdown">
+                            <button class="btn btn-portal-signin dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user-circle"></i> {{ user.first_name|default:user.username }}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                                <li class="dropdown-header fw-bold text-muted small">Signed in as {{ user.role.get_name_display|default:"Employee" }}</li>
+                                <li><a class="dropdown-item py-2 fw-semibold text-primary" href="{% url 'select_module' %}"><i class="fas fa-th-large me-2"></i> Select Module</a></li>
+                                <li><a class="dropdown-item py-2 fw-semibold text-success" href="{% url 'dashboard:home' %}"><i class="fas fa-chart-pie me-2"></i> Executive ERP Dashboard</a></li>
+                                {% if user.has_trading_access %}
+                                <li><a class="dropdown-item py-2 fw-semibold text-info" href="{% url 'trading:dashboard' %}"><i class="fas fa-exchange-alt me-2"></i> Trading Management</a></li>
+                                {% endif %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item py-2 fw-semibold text-danger" href="{% url 'accounts:logout' %}"><i class="fas fa-power-off me-2"></i> Sign Out</a></li>
+                            </ul>
+                        </div>
+                    {% else %}
+                        <!-- Sign In Button linking to ERP Portal -->
+                        <a href="{% url 'login' %}" class="btn btn-portal-signin" title="Sign In to Enterprise Portal">
+                            <i class="fas fa-lock"></i> Sign In
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── Flash Messages (Inquiry Notifications) ── -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm rounded-4" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-check-circle fs-4 text-success me-3"></i>
+                <div>
+                    <h6 class="fw-bold mb-0">Success!</h6>
+                    <div>{{ message }}</div>
+                </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ── HERO SECTION ── -->
+    <header class="hero-section" id="home">
+        <div class="container position-relative">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <div class="hero-badge">
+                        <i class="fas fa-award text-warning"></i> Certified Seed Processor &amp; Producer
+                    </div>
+                    <h1 class="hero-title">
+                        Engineered for <span class="text-accent">Superior Harvest</span> &amp; Maximum Yield
+                    </h1>
+                    <p class="hero-subtitle">
+                        Nowshera Seeds Corporation supplies high-germination, disease-resistant, and climate-adapted certified seeds of <strong>all crop types</strong> across South Punjab, Sindh, and Pakistan. Backed by rigorous lab testing and agricultural integrity.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <a href="#seed-catalog" class="hero-btn-primary">
+                            <i class="fas fa-seedling me-2"></i> Explore Seed Catalog
+                        </a>
+                        <a href="#contact" class="hero-btn-outline">
+                            <i class="fas fa-file-signature me-2"></i> Book Seed Order
+                        </a>
+                        <a href="{% url 'login' %}" class="hero-btn-outline" style="border-color: #34d399; color: #a7f3d0;">
+                            <i class="fas fa-sign-in-alt me-2"></i> Portal Sign In
+                        </a>
+                    </div>
+                    <div class="d-flex align-items-center gap-4 text-white-50 small mt-3">
+                        <div><i class="fas fa-check-circle text-success me-1"></i> FSC&amp;RD Registered</div>
+                        <div><i class="fas fa-check-circle text-success me-1"></i> High Germination Tested</div>
+                        <div><i class="fas fa-check-circle text-success me-1"></i> Direct Grower Contracts</div>
+                    </div>
+                </div>
+
+                <!-- Hero Key Metrics Card -->
+                <div class="col-lg-5">
+                    <div class="hero-stats-card">
+                        <h4 class="fw-bold text-white mb-4 d-flex align-items-center justify-content-between">
+                            <span>Our Quality Standards</span>
+                            <span class="badge bg-success bg-opacity-25 text-success border border-success fs-6">Certified</span>
+                        </h4>
+                        <div class="row g-4">
+                            <div class="col-6">
+                                <div class="stat-number">99.2%</div>
+                                <div class="stat-label">Germination Rate</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-number">100%</div>
+                                <div class="stat-label">Purity Guaranteed</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-number">7+</div>
+                                <div class="stat-label">Crop Categories</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-number">25+</div>
+                                <div class="stat-label">Years of Trust</div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-white border-opacity-10 text-center">
+                            <div class="small text-light opacity-75 mb-2">Need bulk dealer distribution or grower contracts?</div>
+                            <a href="tel:+923039796032" class="btn btn-warning fw-bold w-100 rounded-pill py-2 shadow-sm text-dark">
+                                <i class="fas fa-phone-alt me-2"></i> +92 303 9796032 (Direct Sales)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── ABOUT NOWSHERA SEEDS CORPORATION ── -->
+    <section class="section-padding bg-light" id="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="section-tag">About Company</span>
+                    <h2 class="section-title">Dedicated to Strengthening Pakistan's Agriculture</h2>
+                    <p class="lead text-dark fw-semibold">
+                        Headquartered at <strong>Sani Pull, Rahim Yar Khan, Punjab, Pakistan</strong>, Nowshera Seeds Corporation is a trusted pioneer in certified seed processing, research adaptation, and grower distribution.
+                    </p>
+                    <p class="text-secondary">
+                        Our seed corporation operates with a farmer-first philosophy. We believe that true agricultural prosperity begins with genetic purity and rigorous quality control. From high-tillering wheat and triple-gene BT cotton to aromatic extra-long grain basmati rice, high-starch hybrid corn, and oil-rich sunflower, we deliver seeds engineered for maximum yield potential and climatic endurance.
+                    </p>
+                    <div class="row g-3 my-3">
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-white rounded-3 border">
+                                <div class="fw-bold text-success mb-1"><i class="fas fa-microscope me-2"></i> Certified Lab Testing</div>
+                                <div class="small text-muted">Every batch inspected for moisture, germination, and genetic vigor before packing.</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-white rounded-3 border">
+                                <div class="fw-bold text-success mb-1"><i class="fas fa-truck-fast me-2"></i> Prompt Dispatch</div>
+                                <div class="small text-muted">Reliable farmgate and dealer logistics spanning all districts of Punjab &amp; Sindh.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verified Contact Card -->
+                <div class="col-lg-6">
+                    <div class="about-card-contact">
+                        <h4 class="fw-bold text-dark mb-1">Company Contact &amp; Headquarters</h4>
+                        <p class="text-muted small mb-4">Official registered office details of Nowshera Seeds Corporation</p>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon-pill">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <div class="text-muted small fw-bold text-uppercase">Head Office Address</div>
+                                <div class="fw-bold text-dark fs-6">Sani pull, Rahim Yar Khan, Punjab, Pakistan</div>
+                                <div class="small text-muted">Near Main Highway, Agriculture Trade Zone</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon-pill">
+                                <i class="fas fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <div class="text-muted small fw-bold text-uppercase">Direct Phone / Helpline</div>
+                                <div class="fw-bold text-dark fs-5 font-monospace">
+                                    <a href="tel:+923039796032" class="text-decoration-none text-success">+92 303 9796032</a>
+                                </div>
+                                <div class="small text-muted">Available Monday to Saturday: 8:00 AM – 7:00 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon-pill">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                            <div>
+                                <div class="text-muted small fw-bold text-uppercase">Official Email</div>
+                                <div class="fw-bold text-dark">
+                                    <a href="mailto:chnaeemakram17@gmail.com" class="text-decoration-none text-primary">chnaeemakram17@gmail.com</a>
+                                </div>
+                                <div class="small text-muted">For corporate inquiries, contracts &amp; tenders</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon-pill" style="background:#dcfce7; color:#16a34a;">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="text-muted small fw-bold text-uppercase">Instant WhatsApp Sales Support</div>
+                                <div class="fw-bold text-dark">
+                                    <a href="https://wa.me/923039796032?text=Hello%20Nowshera%20Seeds%20Corporation,%20I%20am%20interested%20in%20your%20seeds" 
+                                       target="_blank" class="btn btn-sm btn-success fw-bold px-3 py-1 mt-1 rounded-pill">
+                                        <i class="fab fa-whatsapp me-1"></i> Chat on WhatsApp (+92 303 9796032)
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Map preview link -->
+                        <div class="mt-4 pt-3 border-top text-center">
+                            <a href="https://maps.google.com/?q=Rahim+Yar+Khan+Punjab+Pakistan" target="_blank" class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold">
+                                <i class="fas fa-location-arrow me-1 text-danger"></i> View Sani Pull on Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SEED VARIETIES CATALOG (SEEDS OF ALL TYPES) ── -->
+    <section class="section-padding" id="seed-catalog">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Seed Varieties Catalog</span>
+                <h2 class="section-title">Certified Seeds of All Crop Types</h2>
+                <p class="section-subtitle">
+                    Explore our comprehensive product portfolio. High-yielding certified seeds developed to withstand local climate conditions, pests, and soil salinity.
+                </p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+                <button class="category-pill-btn active" onclick="filterCatalog('all', this)">
+                    <i class="fas fa-border-all"></i> All Seed Types
+                </button>
+                <button class="category-pill-btn" onclick="filterCatalog('wheat', this)">
+                    <i class="fas fa-wheat-awn text-warning"></i> Wheat (گندم)
+                </button>
+                <button class="category-pill-btn" onclick="filterCatalog('cotton', this)">
+                    <i class="fas fa-cloud text-info"></i> Cotton (کپاس)
+                </button>
+                <button class="category-pill-btn" onclick="filterCatalog('rice', this)">
+                    <i class="fas fa-bowl-rice text-success"></i> Rice / Paddy (دھان)
+                </button>
+                <button class="category-pill-btn" onclick="filterCatalog('maize', this)">
+                    <i class="fas fa-cubes-stacked text-warning"></i> Corn / Maize (مکئی)
+                </button>
+                <button class="category-pill-btn" onclick="filterCatalog('oilseeds', this)">
+                    <i class="fas fa-sun text-danger"></i> Sunflower &amp; Oilseeds (روغنی اجناس)
+                </button>
+                <button class="category-pill-btn" onclick="filterCatalog('pulses', this)">
+                    <i class="fas fa-seedling text-secondary"></i> Pulses / Gram (دالیں)
+                </button>
+                <button class="category-pill-btn" onclick="filterCatalog('fodder', this)">
+                    <i class="fas fa-leaf text-success"></i> Fodder &amp; Vegetables (چارہ جات)
+                </button>
+            </div>
+
+            <!-- Seed Cards Grid -->
+            <div class="row g-4" id="catalogGrid">
+                {% for cat in catalog %}
+                    {% for v in cat.varieties %}
+                    <div class="col-lg-4 col-md-6 catalog-item" data-category="{{ cat.slug }}">
+                        <div class="seed-card">
+                            <div class="seed-card-header">
+                                <span class="badge seed-badge-custom {% if cat.slug == 'wheat' %}bg-warning-subtle text-warning-emphasis border border-warning{% elif cat.slug == 'cotton' %}bg-info-subtle text-info-emphasis border border-info{% elif cat.slug == 'rice' %}bg-success-subtle text-success border border-success{% elif cat.slug == 'maize' %}bg-warning-subtle text-warning-emphasis border border-warning{% else %}bg-secondary-subtle text-dark border{% endif %}">
+                                    {{ v.badge }}
+                                </span>
+                                <div class="seed-code">{{ v.variety_code }} &bull; {{ cat.category }}</div>
+                                <h3 class="seed-name">{{ v.name }}</h3>
+                                <div class="small text-muted">{{ cat.category_ur }}</div>
+                            </div>
+                            <div class="seed-card-body">
+                                <div class="seed-spec-row">
+                                    <span class="seed-spec-label"><i class="fas fa-chart-line text-success me-1"></i> Yield Potential:</span>
+                                    <span class="seed-spec-value text-success">{{ v.yield_potential }}</span>
+                                </div>
+                                <div class="seed-spec-row">
+                                    <span class="seed-spec-label"><i class="fas fa-shield-virus text-primary me-1"></i> Disease Resistance:</span>
+                                    <span class="seed-spec-value">{{ v.resistance }}</span>
+                                </div>
+                                <div class="seed-spec-row">
+                                    <span class="seed-spec-label"><i class="fas fa-clock text-warning me-1"></i> Maturity Cycle:</span>
+                                    <span class="seed-spec-value">{{ v.maturity }}</span>
+                                </div>
+                                <div class="seed-spec-row">
+                                    <span class="seed-spec-label"><i class="fas fa-box text-secondary me-1"></i> Standard Pack:</span>
+                                    <span class="seed-spec-value font-monospace">{{ v.packing }}</span>
+                                </div>
+                                <div class="seed-spec-row">
+                                    <span class="seed-spec-label"><i class="fas fa-calendar-day text-info me-1"></i> Sowing Season:</span>
+                                    <span class="seed-spec-value">{{ v.season }}</span>
+                                </div>
+                                <div class="mt-3 p-2 bg-light rounded small text-secondary">
+                                    <i class="fas fa-info-circle text-success me-1"></i> {{ v.features }}
+                                </div>
+                            </div>
+                            <div class="seed-card-footer d-flex justify-content-between align-items-center">
+                                <a href="https://wa.me/923039796032?text=Hello%20Nowshera%20Seeds,%20I%20want%20to%20order/inquire%20about:%20{{ v.name|urlencode }}%20({{ v.packing|urlencode }})" 
+                                   target="_blank" class="btn btn-sm btn-outline-success rounded-pill fw-bold">
+                                    <i class="fab fa-whatsapp me-1"></i> Inquire via WhatsApp
+                                </a>
+                                <a href="#contact" onclick="setInquiryCrop('{{ v.name|escapejs }}')" class="btn btn-sm btn-primary rounded-pill fw-bold">
+                                    Book Now <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endfor %}
+
+                <!-- Dynamic DB Seeds (If any configured in Seed ERP) -->
+                {% for seed in active_db_seeds %}
+                <div class="col-lg-4 col-md-6 catalog-item" data-category="{% if 'wheat' in seed.name|lower or 'wheat' in seed.crop_type.name|lower %}wheat{% elif 'cotton' in seed.name|lower or 'cotton' in seed.crop_type.name|lower %}cotton{% elif 'rice' in seed.name|lower or 'paddy' in seed.crop_type.name|lower %}rice{% elif 'maize' in seed.name|lower or 'corn' in seed.crop_type.name|lower %}maize{% else %}all{% endif %}">
+                    <div class="seed-card border-success">
+                        <div class="seed-card-header bg-success-subtle">
+                            <span class="badge bg-success text-white seed-badge-custom">Live ERP Stock</span>
+                            <div class="seed-code">{{ seed.code }} &bull; {{ seed.crop_type.name|default:"Agricultural Seed" }}</div>
+                            <h3 class="seed-name">{{ seed.name }}</h3>
+                            <div class="small text-muted">Variety: {{ seed.variety }}</div>
+                        </div>
+                        <div class="seed-card-body">
+                            <div class="seed-spec-row">
+                                <span class="seed-spec-label"><i class="fas fa-box text-secondary me-1"></i> Packaging:</span>
+                                <span class="seed-spec-value">{{ seed.packing_size }} ({{ seed.weight_kg }} KG)</span>
+                            </div>
+                            <div class="seed-spec-row">
+                                <span class="seed-spec-label"><i class="fas fa-tag text-success me-1"></i> Retail Rate:</span>
+                                <span class="seed-spec-value text-success font-monospace">PKR {{ seed.retail_price }}</span>
+                            </div>
+                            <div class="seed-spec-row">
+                                <span class="seed-spec-label"><i class="fas fa-shield-alt text-primary me-1"></i> Status:</span>
+                                <span class="seed-spec-value text-primary">{{ seed.status }}</span>
+                            </div>
+                            {% if seed.brand %}
+                            <div class="seed-spec-row">
+                                <span class="seed-spec-label"><i class="fas fa-trademark text-secondary me-1"></i> Brand:</span>
+                                <span class="seed-spec-value">{{ seed.brand.name }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="seed-card-footer d-flex justify-content-between align-items-center">
+                            <a href="https://wa.me/923039796032?text=Hello%20Nowshera%20Seeds,%20I%20am%20interested%20in%20live%20stock:%20{{ seed.name|urlencode }}%20Code:%20{{ seed.code|urlencode }}" 
+                               target="_blank" class="btn btn-sm btn-outline-success rounded-pill fw-bold">
+                                <i class="fab fa-whatsapp me-1"></i> Inquire Rate
+                            </a>
+                            <a href="#contact" onclick="setInquiryCrop('{{ seed.name|escapejs }} ({{ seed.code|escapejs }})')" class="btn btn-sm btn-primary rounded-pill fw-bold">
+                                Order Online
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ── QUALITY CONTROL & PROCESSING INFRASTRUCTURE ── -->
+    <section class="section-padding bg-light" id="quality-process">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Quality Assurance</span>
+                <h2 class="section-title">Our Scientific 6-Stage Seed Treatment Process</h2>
+                <p class="section-subtitle">
+                    How Nowshera Seeds Corporation converts raw field harvests into certified, high-germination seed stock.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="process-step-card">
+                        <div class="process-step-number">01</div>
+                        <div class="process-icon-box">
+                            <i class="fas fa-tractor"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Grower Intake &amp; Inspection</h5>
+                        <p class="text-muted small mb-0">
+                            Direct intake from contracted certified seed farms. Every consignment is inspected for moisture, inert matter, and genetic purity before intake.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="process-step-card">
+                        <div class="process-step-number">02</div>
+                        <div class="process-icon-box">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Multi-Stage Aspiration</h5>
+                        <p class="text-muted small mb-0">
+                            High-velocity air columns and vibratory sieves remove chaff, straw, dust, light seeds, and foreign debris to achieve 99%+ physical purity.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="process-step-card">
+                        <div class="process-step-number">03</div>
+                        <div class="process-icon-box">
+                            <i class="fas fa-scale-balanced"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Specific Gravity Grading</h5>
+                        <p class="text-muted small mb-0">
+                            State-of-the-art gravity separators isolate dense, fully formed seeds while discarding shriveled, light, or insect-damaged grains.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="process-step-card">
+                        <div class="process-step-number">04</div>
+                        <div class="process-icon-box">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Chemical Dressing &amp; Polymer</h5>
+                        <p class="text-muted small mb-0">
+                            Application of broad-spectrum fungicides and insecticidal coatings protect early seedlings from soil-borne diseases and seedling blight.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="process-step-card">
+                        <div class="process-step-number">05</div>
+                        <div class="process-icon-box">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Lab Germination Test</h5>
+                        <p class="text-muted small mb-0">
+                            Strict internal and FSC&amp;RD accredited laboratory tests ensure every batch crosses 90%+ germination rate before authorization.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="process-step-card">
+                        <div class="process-step-number">06</div>
+                        <div class="process-icon-box">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Automated Bagging &amp; QR Tracking</h5>
+                        <p class="text-muted small mb-0">
+                            Precision electronic packaging with verified QR codes ensuring farmgate authenticity, traceability, and anti-counterfeiting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── WHY CHOOSE NOWSHERA SEEDS ── -->
+    <section class="section-padding" id="why-choose-us">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="section-tag">Farmer Trust</span>
+                    <h2 class="section-title">Why Thousands of Growers Trust Nowshera Seeds</h2>
+                    <p class="text-secondary mb-4">
+                        For over two decades, Nowshera Seeds Corporation has stood side by side with Pakistani farmers. We understand the challenges of rising input costs and unpredictable weather patterns, which is why our seed varieties are selected for stability and resilience.
+                    </p>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="flex-shrink-0 text-success fs-3">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold text-dark mb-1">Authenticity &amp; Genetic Truth</h5>
+                            <p class="text-muted small mb-0">Zero tolerance for counterfeit seed blending. Every bag is certified and sealed directly from our processing plant in Rahim Yar Khan.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="flex-shrink-0 text-success fs-3">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold text-dark mb-1">Dual UOM Transparent Packaging</h5>
+                            <p class="text-muted small mb-0">Calibrated bag sizes (10kg, 20kg, 40kg, 50kg) with net kilogram tracking so you know the exact seed weight you are sowing.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <div class="flex-shrink-0 text-success fs-3">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold text-dark mb-1">Direct Agronomy Advisory</h5>
+                            <p class="text-muted small mb-0">Our expert field agronomists provide free recommendations on sowing dates, fertilizer regimes, and pest management for your area.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="p-4 p-md-5 rounded-4 bg-gradient text-white shadow-lg" style="background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);">
+                        <h3 class="fw-bold mb-3 text-warning">Farmer Helpline &amp; Booking Desk</h3>
+                        <p class="text-light opacity-90 mb-4">
+                            Connect directly with our agricultural sales office for variety availability, current bag rates, and booking:
+                        </p>
+                        <div class="p-3 bg-white bg-opacity-10 rounded-3 mb-3 border border-white border-opacity-10">
+                            <div class="small text-warning fw-bold text-uppercase">Direct Phone Call</div>
+                            <div class="fs-4 fw-bold font-monospace"><a href="tel:+923039796032" class="text-white text-decoration-none">+92 303 9796032</a></div>
+                        </div>
+                        <div class="p-3 bg-white bg-opacity-10 rounded-3 mb-3 border border-white border-opacity-10">
+                            <div class="small text-warning fw-bold text-uppercase">Corporate Email</div>
+                            <div class="fs-6 fw-bold"><a href="mailto:chnaeemakram17@gmail.com" class="text-white text-decoration-none">chnaeemakram17@gmail.com</a></div>
+                        </div>
+                        <div class="p-3 bg-white bg-opacity-10 rounded-3 mb-4 border border-white border-opacity-10">
+                            <div class="small text-warning fw-bold text-uppercase">Head Office &amp; Processing Plant</div>
+                            <div class="fs-6 text-white">Sani pull, Rahim Yar Khan, Punjab, Pakistan</div>
+                        </div>
+                        <a href="https://wa.me/923039796032?text=Hello%20Nowshera%20Seeds,%20I%20want%20to%20connect%20with%20your%20agronomy%20expert" 
+                           target="_blank" class="btn btn-warning w-100 fw-bold py-3 rounded-pill text-dark shadow">
+                            <i class="fab fa-whatsapp me-2 fs-5"></i> Chat on WhatsApp Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CONTACT & DIRECT BOOKING INQUIRY FORM ── -->
+    <section class="section-padding bg-light" id="contact">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5">
+                    <span class="section-tag">Direct Contact</span>
+                    <h2 class="section-title">Get in Touch With Our Team</h2>
+                    <p class="text-muted mb-4">
+                        Whether you are a progressive farmer seeking certified seed bags or an agricultural dealer inquiring about dealership distribution, we are here to support your harvest.
+                    </p>
+
+                    <div class="p-4 bg-white rounded-4 border mb-4">
+                        <h6 class="fw-bold text-dark mb-3"><i class="fas fa-building text-success me-2"></i> Nowshera Seeds Corporation</h6>
+                        <ul class="list-unstyled mb-0 small text-secondary">
+                            <li class="mb-2"><strong class="text-dark">Address:</strong> Sani pull, Rahim Yar Khan, Punjab, Pakistan</li>
+                            <li class="mb-2"><strong class="text-dark">Helpline:</strong> <a href="tel:+923039796032" class="text-success fw-bold text-decoration-none">+92 303 9796032</a></li>
+                            <li class="mb-2"><strong class="text-dark">Email:</strong> <a href="mailto:chnaeemakram17@gmail.com" class="text-primary text-decoration-none">chnaeemakram17@gmail.com</a></li>
+                            <li><strong class="text-dark">Hours:</strong> Mon – Sat: 8:00 AM to 7:00 PM</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-3 bg-success bg-opacity-10 border border-success border-opacity-25 rounded-4 text-center">
+                        <div class="fw-bold text-success mb-1"><i class="fas fa-shield-halved me-1"></i> Authorized ERP Portal</div>
+                        <div class="small text-muted mb-3">Staff, distributors and sales officers can access the internal management portal.</div>
+                        <a href="{% url 'login' %}" class="btn btn-sm btn-success fw-bold px-4 py-2 rounded-pill">
+                            <i class="fas fa-lock me-1"></i> Portal Sign In
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Booking Form -->
+                <div class="col-lg-7">
+                    <div class="inquiry-card">
+                        <h4 class="fw-bold text-dark mb-1">Seed Booking &amp; Farmer Inquiry</h4>
+                        <p class="text-muted small mb-4">Fill out this quick form and our agricultural representative will respond shortly.</p>
+
+                        <form method="POST" action="{% url 'website' %}">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-dark">Your Name / نام <span class="text-danger">*</span></label>
+                                    <input type="text" name="name" class="form-control form-control-custom" placeholder="e.g. Ch. Muhammad Naeem" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-dark">Mobile / WhatsApp No <span class="text-danger">*</span></label>
+                                    <input type="tel" name="phone" class="form-control form-control-custom" placeholder="e.g. 0303-9796032" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-dark">Seed Variety of Interest <span class="text-danger">*</span></label>
+                                    <select name="crop_interest" id="cropInterestSelect" class="form-select form-select-custom" required>
+                                        <option value="">-- Select Seed Variety --</option>
+                                        <optgroup label="Wheat Seeds (گندم)">
+                                            <option value="Akbar-2019 Certified Wheat">Akbar-2019 Certified Wheat</option>
+                                            <option value="Faisalabad-2008 Certified Wheat">Faisalabad-2008 Certified Wheat</option>
+                                            <option value="Dilkash-20 Certified Wheat">Dilkash-20 Certified Wheat</option>
+                                            <option value="Ghazi-2019 Certified Wheat">Ghazi-2019 Certified Wheat</option>
+                                            <option value="Subhani-21 Certified Wheat">Subhani-21 Certified Wheat</option>
+                                            <option value="Fakhar-e-Bhakkar Certified Wheat">Fakhar-e-Bhakkar Certified Wheat</option>
+                                        </optgroup>
+                                        <optgroup label="Cotton Seeds (کپاس)">
+                                            <option value="BS-15 BT Cotton Hybrid">BS-15 BT Cotton Hybrid</option>
+                                            <option value="SS-32 BT Triple Gene">SS-32 BT Triple Gene</option>
+                                            <option value="IUB-13 Certified Cotton">IUB-13 Certified Cotton</option>
+                                            <option value="MNH-886 Certified Cotton">MNH-886 Certified Cotton</option>
+                                        </optgroup>
+                                        <optgroup label="Rice / Paddy Seeds (دھان)">
+                                            <option value="Super Kernel Basmati Seed">Super Kernel Basmati Seed</option>
+                                            <option value="Kainat 1121 Extra Long Basmati">Kainat 1121 Extra Long Basmati</option>
+                                            <option value="Basmati 515 Certified">Basmati 515 Certified</option>
+                                            <option value="Chenab Basmati Certified">Chenab Basmati Certified</option>
+                                        </optgroup>
+                                        <optgroup label="Corn / Maize Hybrids (مکئی)">
+                                            <option value="YH-1898 Yellow Hybrid Maize">YH-1898 Yellow Hybrid Maize</option>
+                                            <option value="Nowshera Prime Silage Corn">Nowshera Prime Silage Corn</option>
+                                            <option value="Sweet Corn Hybrid F1">Sweet Corn Hybrid F1</option>
+                                        </optgroup>
+                                        <optgroup label="Sunflower & Oilseeds (سورج مکھی)">
+                                            <option value="Hysun-33 Hybrid Sunflower">Hysun-33 Hybrid Sunflower</option>
+                                            <option value="AG-Sun 5264 Hybrid">AG-Sun 5264 Hybrid</option>
+                                            <option value="Super Raya & Canola Seed">Super Raya & Canola Seed</option>
+                                        </optgroup>
+                                        <optgroup label="Pulses, Fodder & Vegetables">
+                                            <option value="Bittal-98 Desi Chickpea">Bittal-98 Desi Chickpea</option>
+                                            <option value="Niab Mung 2016 (Moong)">Niab Mung 2016 (Moong)</option>
+                                            <option value="Berseem Super King Clover">Berseem Super King Clover</option>
+                                            <option value="SSG Sorghum-Sudan Grass">SSG Sorghum-Sudan Grass</option>
+                                            <option value="Hybrid Vegetable Seeds Selection">Hybrid Vegetable Seeds Selection</option>
+                                        </optgroup>
+                                        {% for s in active_db_seeds %}
+                                        <option value="{{ s.name }} ({{ s.code }})">{{ s.name }} ({{ s.code }}) - Live Inventory</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-dark">Estimated Quantity (Bags / Acre)</label>
+                                    <input type="text" name="quantity" class="form-control form-control-custom" placeholder="e.g. 50 Bags or 20 Acres">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold text-dark">Message / Delivery City / Farm Location</label>
+                                    <textarea name="message" rows="3" class="form-control form-control-custom" placeholder="Tell us your district, sowing time, or questions..."></textarea>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-success fw-bold w-100 py-3 rounded-pill shadow-sm fs-6">
+                                        <i class="fas fa-paper-plane me-2"></i> Submit Seed Inquiry Now
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── MAIN FOOTER ── -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <img src="/static/icon.png" width="40" height="40" class="rounded bg-white p-1" alt="Nowshera Seeds Corporation" onerror="this.src='/static/icon.ico'">
+                        <div class="text-white fw-bold fs-5">NOWSHERA SEEDS <span class="text-success">CORP</span></div>
+                    </div>
+                    <p class="small text-muted mb-3">
+                        Pioneering certified high-yield seed production in Pakistan. Scientifically tested varieties for maximum tillering, disease protection, and farm profitability.
+                    </p>
+                    <div class="small text-light">
+                        <i class="fas fa-certificate text-warning me-1"></i> Registered with Federal Seed Certification &amp; Registration Department.
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="footer-title">Seed Portfolio</h6>
+                    <a href="#seed-catalog" class="footer-link">Wheat Seeds (گندم)</a>
+                    <a href="#seed-catalog" class="footer-link">Cotton Hybrids (کپاس)</a>
+                    <a href="#seed-catalog" class="footer-link">Rice / Paddy (دھان)</a>
+                    <a href="#seed-catalog" class="footer-link">Corn &amp; Maize (مکئی)</a>
+                    <a href="#seed-catalog" class="footer-link">Sunflower &amp; Oilseeds</a>
+                    <a href="#seed-catalog" class="footer-link">Fodder &amp; Pulses</a>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-title">Head Office Location</h6>
+                    <p class="small text-muted mb-2">
+                        <strong class="text-light">Nowshera Seeds Corporation</strong><br>
+                        Sani pull, Rahim Yar Khan, Punjab, Pakistan
+                    </p>
+                    <p class="small text-muted mb-2">
+                        <strong class="text-light">Direct Phone:</strong><br>
+                        <a href="tel:+923039796032" class="text-success text-decoration-none fw-bold font-monospace">+92 303 9796032</a>
+                    </p>
+                    <p class="small text-muted mb-0">
+                        <strong class="text-light">Email Contact:</strong><br>
+                        <a href="mailto:chnaeemakram17@gmail.com" class="text-light text-decoration-none">chnaeemakram17@gmail.com</a>
+                    </p>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-title">Internal Portal Access</h6>
+                    <p class="small text-muted mb-3">
+                        Employee, billing officer, inventory controller, and manager entrance to the ERP system.
+                    </p>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'select_module' %}" class="btn btn-success fw-bold w-100 rounded-pill py-2">
+                            <i class="fas fa-th-large me-1"></i> Go to Portal Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-outline-success fw-bold w-100 rounded-pill py-2 text-white border-success">
+                            <i class="fas fa-lock me-1"></i> Sign In to Portal
+                        </a>
+                    {% endif %}
+                    <div class="mt-3 small text-muted text-center">
+                        <i class="fas fa-shield-alt text-success me-1"></i> 256-Bit SSL Encrypted System
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+                <div>
+                    &copy; {% now "Y" %} Nowshera Seeds Corporation. All Rights Reserved. Sani Pull, Rahim Yar Khan, Punjab, Pakistan.
+                </div>
+                <div class="d-flex gap-3 mt-2 mt-md-0">
+                    <a href="#home" class="text-muted text-decoration-none small hover-text-white">Back to Top <i class="fas fa-arrow-up ms-1"></i></a>
+                    <a href="{% url 'login' %}" class="text-success text-decoration-none small fw-bold"><i class="fas fa-lock me-1"></i> Portal Sign In</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ── Floating WhatsApp Action Button ── -->
+    <a href="https://wa.me/923039796032?text=Hello%20Nowshera%20Seeds%20Corporation,%20I%20am%20interested%20in%20your%20certified%20seeds" 
+       target="_blank" class="whatsapp-float" title="Chat with Nowshera Seeds on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Filter catalog cards by category
+        function filterCatalog(category, btnElement) {
+            // Update active pill button
+            document.querySelectorAll('.category-pill-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+
+            const items = document.querySelectorAll('.catalog-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Pre-fill inquiry form when clicking 'Book Now'
+        function setInquiryCrop(cropName) {
+            const select = document.getElementById('cropInterestSelect');
+            if (!select) return;
+
+            let optionFound = false;
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value.toLowerCase().includes(cropName.toLowerCase())) {
+                    select.selectedIndex = i;
+                    optionFound = true;
+                    break;
+                }
+            }
+
+            if (!optionFound) {
+                // If not in existing option list, add custom option
+                const newOpt = new Option(cropName, cropName, true, true);
+                select.add(newOpt);
+            }
+        }
+    </script>
+</body>
+</html>
