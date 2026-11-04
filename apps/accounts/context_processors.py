@@ -31,4 +31,14 @@ def user_module_permissions(request):
         perms_map[f'{module}_edit'] = user.has_module_perm(module, 'edit')
         perms_map[f'{module}_delete'] = user.has_module_perm(module, 'delete')
 
-    return {'perms_map': perms_map}
+    new_inquiries_count = 0
+    try:
+        from apps.dashboard.models import WebsiteInquiry
+        new_inquiries_count = WebsiteInquiry.objects.filter(status='New').count()
+    except Exception:
+        pass
+
+    return {
+        'perms_map': perms_map,
+        'new_inquiries_count': new_inquiries_count,
+    }

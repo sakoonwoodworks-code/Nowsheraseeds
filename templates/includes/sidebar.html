@@ -18,6 +18,16 @@
             <i class="fas fa-chart-pie sidebar-item-icon"></i>
             <span class="sidebar-item-label">Executive Dashboard</span>
         </a>
+        <a href="{% url 'dashboard:inquiry_list' %}" title="Website Inquiries &amp; Leads"
+           class="sidebar-item {% if request.resolver_match.app_name == 'dashboard' and request.resolver_match.url_name == 'inquiry_list' %}active{% endif %}">
+            <i class="fas fa-inbox sidebar-item-icon text-warning"></i>
+            <span class="sidebar-item-label d-flex align-items-center justify-content-between w-100">
+                <span>Website Inquiries</span>
+                {% if new_inquiries_count > 0 %}
+                <span class="badge bg-danger rounded-pill px-2 py-1 ms-1">{{ new_inquiries_count }}</span>
+                {% endif %}
+            </span>
+        </a>
         <a href="{% url 'website' %}" target="_blank" title="Public Front-end Website"
            class="sidebar-item text-success">
             <i class="fas fa-globe sidebar-item-icon text-success"></i>

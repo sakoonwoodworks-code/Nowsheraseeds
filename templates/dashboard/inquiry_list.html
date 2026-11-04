@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Website Inquiries & Leads{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="fas fa-inbox text-success me-2"></i> Website Inquiries &amp; Leads</h4>
+        <p class="text-muted small mb-0">Farmer inquiries and seed booking requests submitted from the front-end website.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="?export=excel{% if query %}&q={{ query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}" class="btn btn-outline-success fw-semibold">
+            <i class="fas fa-file-excel me-1"></i> Download Excel
+        </a>
+        <a href="?export=pdf{% if query %}&q={{ query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}" class="btn btn-outline-danger fw-semibold">
+            <i class="fas fa-file-pdf me-1"></i> Download PDF
+        </a>
+        <a href="{% url 'website' %}#contact" target="_blank" class="btn btn-primary fw-semibold">
+            <i class="fas fa-globe me-1"></i> Open Website Form
+        </a>
+    </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="card-custom p-3 border-start border-4 border-primary h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-muted fw-bold">TOTAL INQUIRIES</small>
+                    <h3 class="fw-bold text-primary mb-0 font-monospace">{{ all_count }}</h3>
+                </div>
+                <div class="p-3 bg-primary bg-opacity-10 text-primary rounded-circle">
+                    <i class="fas fa-envelope-open-text fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card-custom p-3 border-start border-4 border-danger h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-muted fw-bold">NEW / UNREAD</small>
+                    <h3 class="fw-bold text-danger mb-0 font-monospace">{{ new_count }}</h3>
+                </div>
+                <div class="p-3 bg-danger bg-opacity-10 text-danger rounded-circle">
+                    <i class="fas fa-bell fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card-custom p-3 border-start border-4 border-warning h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-muted fw-bold">CONTACTED</small>
+                    <h3 class="fw-bold text-warning mb-0 font-monospace">{{ contacted_count }}</h3>
+                </div>
+                <div class="p-3 bg-warning bg-opacity-10 text-warning rounded-circle">
+                    <i class="fas fa-phone-volume fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card-custom p-3 border-start border-4 border-success h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-muted fw-bold">CONVERTED TO SALE</small>
+                    <h3 class="fw-bold text-success mb-0 font-monospace">{{ converted_count }}</h3>
+                </div>
+                <div class="p-3 bg-success bg-opacity-10 text-success rounded-circle">
+                    <i class="fas fa-check-double fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters & Search -->
+<div class="card-custom p-3 mb-4">
+    <form method="GET" class="row g-2 align-items-center">
+        <div class="col-md-5">
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                <input type="text" name="q" value="{{ query }}" class="form-control border-start-0" placeholder="Search by Farmer Name, Mobile, Variety, City...">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <select name="status" class="form-select" onchange="this.form.submit()">
+                <option value="All" {% if not status_filter or status_filter == 'All' %}selected{% endif %}>All Statuses</option>
+                {% for code, label in status_choices %}
+                <option value="{{ code }}" {% if status_filter == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100 fw-semibold">Filter</button>
+            {% if query or status_filter %}
+            <a href="{% url 'dashboard:inquiry_list' %}" class="btn btn-outline-secondary">Reset</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<!-- Inquiries Table -->
+<div class="card-custom p-4">
+    <div class="table-responsive">
+        <table class="table table-custom table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Inquiry #</th>
+                    <th>Date Received</th>
+                    <th>Farmer / Buyer</th>
+                    <th>Contact &amp; WhatsApp</th>
+                    <th>Seed Variety</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Location / Notes</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inq in inquiries %}
+                <tr>
+                    <td class="fw-bold text-primary font-monospace">{{ inq.inquiry_no }}</td>
+                    <td class="small text-muted">{{ inq.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <div class="fw-bold text-dark">{{ inq.name }}</div>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="font-monospace fw-semibold">{{ inq.phone }}</span>
+                            <a href="tel:{{ inq.phone }}" class="btn btn-sm btn-outline-secondary p-1 px-2" title="Call">
+                                <i class="fas fa-phone-alt text-primary"></i>
+                            </a>
+                            <a href="{{ inq.get_whatsapp_url }}" target="_blank" class="btn btn-sm btn-outline-success p-1 px-2" title="Chat on WhatsApp">
+                                <i class="fab fa-whatsapp text-success"></i>
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge bg-light text-dark border">{{ inq.crop_interest }}</span>
+                    </td>
+                    <td class="small fw-semibold text-secondary">
+                        {{ inq.quantity|default:"-" }}
+                    </td>
+                    <td>
+                        {% if inq.status == 'New' %}
+                            <span class="badge bg-danger">New / Unread</span>
+                        {% elif inq.status == 'Contacted' %}
+                            <span class="badge bg-warning text-dark">Contacted</span>
+                        {% elif inq.status == 'Converted' %}
+                            <span class="badge bg-success">Converted to Sale</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Closed</span>
+                        {% endif %}
+                    </td>
+                    <td class="small text-muted" style="max-width: 220px;">
+                        {% if inq.message %}
+                            <div class="text-truncate" title="{{ inq.message }}"><i class="fas fa-map-marker-alt text-danger me-1"></i> {{ inq.message }}</div>
+                        {% endif %}
+                        {% if inq.internal_notes %}
+                            <div class="text-success text-truncate small" title="{{ inq.internal_notes }}"><i class="fas fa-sticky-note me-1"></i> {{ inq.internal_notes }}</div>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ inq.id }}" title="Update Status">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        {% if user.is_admin %}
+                        <form method="POST" action="{% url 'dashboard:inquiry_delete' inq.id %}" class="d-inline" onsubmit="return confirm('Delete inquiry {{ inq.inquiry_no }}?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                        {% endif %}
+
+                        <!-- Status Update Modal -->
+                        <div class="modal fade text-start" id="editModal{{ inq.id }}" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <form method="POST" action="{% url 'dashboard:inquiry_update_status' inq.id %}">
+                                        {% csrf_token %}
+                                        <div class="modal-header">
+                                            <h5 class="modal-title fw-bold">Update Inquiry {{ inq.inquiry_no }}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="mb-3">
+                                                <label class="form-label small fw-bold">Farmer Name</label>
+                                                <input type="text" class="form-control" value="{{ inq.name }}" disabled>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label small fw-bold">Mobile Number</label>
+                                                <input type="text" class="form-control" value="{{ inq.phone }}" disabled>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label small fw-bold">Seed Variety</label>
+                                                <input type="text" class="form-control" value="{{ inq.crop_interest }}" disabled>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label small fw-bold">Status</label>
+                                                <select name="status" class="form-select">
+                                                    {% for code, label in status_choices %}
+                                                    <option value="{{ code }}" {% if inq.status == code %}selected{% endif %}>{{ label }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label small fw-bold">Internal Follow-up Notes</label>
+                                                <textarea name="internal_notes" rows="3" class="form-control" placeholder="Add follow-up call notes, quotation details...">{{ inq.internal_notes|default:"" }}</textarea>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                            <button type="submit" class="btn btn-success fw-bold">Save Status</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="text-center py-5 text-muted">
+                        <i class="fas fa-inbox fs-1 d-block mb-3 text-secondary opacity-50"></i>
+                        <h5>No Inquiries Found</h5>
+                        <p class="small mb-0">Farmer inquiries submitted via the website form will appear here automatically.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

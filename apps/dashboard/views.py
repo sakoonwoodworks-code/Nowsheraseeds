@@ -1,13 +1,15 @@
 import json
 from datetime import timedelta
 from decimal import Decimal
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
 from django.views import View
 from django.utils import timezone
 from django.db.models import Sum, Count, Q
 from django.http import JsonResponse
+
+from .models import WebsiteInquiry
 
 from apps.sales.models import SalesInvoice, SalesItem
 from apps.purchases.models import PurchaseInvoice
@@ -656,11 +658,143 @@ class PublicWebsiteView(View):
         quantity = request.POST.get('quantity', '').strip()
         message = request.POST.get('message', '').strip()
 
+        # Save inquiry into database
+        if name or phone or crop_interest:
+            WebsiteInquiry.objects.create(
+                name=name or 'Valued Customer',
+                phone=phone or '-',
+                crop_interest=crop_interest or 'General Seed Inquiry',
+                quantity=quantity,
+                message=message,
+                status='New'
+            )
+
         messages.success(
             request,
             f"Thank you, {name or 'Valued Customer'}! Your seed inquiry for '{crop_interest or 'Nowshera Seeds'}' has been received. "
             f"Our agricultural sales desk will contact you at {phone or 'your number'} shortly."
         )
         return redirect('dashboard:website')
+
+
+class InquiryListView(LoginRequiredMixin, View):
+    """Admin / Staff view in portal to track, manage, filter, and export website seed inquiries."""
+    template_name = 'dashboard/inquiry_list.html'
+
+    def get(self, request):
+        query = request.GET.get('q', '').strip()
+        status_filter = request.GET.get('status', '').strip()
+        export_fmt = request.GET.get('export', '').strip()
+
+        inquiries = WebsiteInquiry.objects.all()
+
+        if query:
+            inquiries = inquiries.filter(
+                Q(inquiry_no__icontains=query) |
+                Q(name__icontains=query) |
+                Q(phone__icontains=query) |
+                Q(crop_interest__icontains=query) |
+                Q(message__icontains=query)
+            )
+
+        if status_filter and status_filter != 'All':
+            inquiries = inquiries.filter(status=status_filter)
+
+        # ── Export as Excel (.xlsx) ──
+        if export_fmt == 'excel':
+            from apps.reports.excel_generator import render_to_excel
+            headers = [
+                'Inquiry #', 'Date & Time', 'Farmer / Buyer Name', 
+                'Contact Phone', 'Seed Variety of Interest', 'Est. Quantity', 
+                'Status', 'Message / Delivery City', 'Internal Follow-up Notes'
+            ]
+            rows = []
+            for inq in inquiries:
+                rows.append([
+                    inq.inquiry_no,
+                    inq.created_at.strftime('%Y-%m-%d %H:%M'),
+                    inq.name,
+                    inq.phone,
+                    inq.crop_interest,
+                    inq.quantity or '-',
+                    inq.get_status_display(),
+                    inq.message or '-',
+                    inq.internal_notes or '-'
+                ])
+            return render_to_excel(
+                f"website_inquiries_{timezone.now().strftime('%Y%m%d_%H%M')}.xlsx",
+                "SeedInquiries",
+                headers,
+                rows
+            )
+
+        # ── Export as PDF Document ──
+        elif export_fmt == 'pdf':
+            from apps.reports.pdf_generator import render_to_pdf
+            headers = ['Inquiry #', 'Date', 'Farmer Name', 'Phone', 'Seed Variety', 'Quantity', 'Status']
+            rows = []
+            for inq in inquiries:
+                rows.append([
+                    inq.inquiry_no,
+                    inq.created_at.strftime('%Y-%m-%d'),
+                    inq.name[:18],
+                    inq.phone,
+                    inq.crop_interest[:22],
+                    (inq.quantity or '-')[:12],
+                    inq.status
+                ])
+            return render_to_pdf(
+                f"website_inquiries_{timezone.now().strftime('%Y%m%d_%H%M')}.pdf",
+                "Nowshera Seeds - Farmer & Website Inquiries Report",
+                headers,
+                rows
+            )
+
+        # KPI Counters
+        all_count = WebsiteInquiry.objects.count()
+        new_count = WebsiteInquiry.objects.filter(status='New').count()
+        contacted_count = WebsiteInquiry.objects.filter(status='Contacted').count()
+        converted_count = WebsiteInquiry.objects.filter(status='Converted').count()
+        closed_count = WebsiteInquiry.objects.filter(status='Closed').count()
+
+        context = {
+            'inquiries': inquiries,
+            'query': query,
+            'status_filter': status_filter,
+            'all_count': all_count,
+            'new_count': new_count,
+            'contacted_count': contacted_count,
+            'converted_count': converted_count,
+            'closed_count': closed_count,
+            'status_choices': WebsiteInquiry.STATUS_CHOICES,
+        }
+        return render(request, self.template_name, context)
+
+
+class InquiryUpdateStatusView(LoginRequiredMixin, View):
+    """Updates the status and internal follow-up notes for an inquiry."""
+    def post(self, request, pk):
+        inquiry = get_object_or_404(WebsiteInquiry, pk=pk)
+        new_status = request.POST.get('status', inquiry.status).strip()
+        internal_notes = request.POST.get('internal_notes', inquiry.internal_notes or '').strip()
+
+        if new_status in dict(WebsiteInquiry.STATUS_CHOICES):
+            inquiry.status = new_status
+        inquiry.internal_notes = internal_notes
+        inquiry.save()
+
+        messages.success(request, f"Inquiry {inquiry.inquiry_no} status updated to '{inquiry.get_status_display()}'.")
+        return redirect('dashboard:inquiry_list')
+
+
+class InquiryDeleteView(LoginRequiredMixin, View):
+    """Deletes a website inquiry from the portal."""
+    def post(self, request, pk):
+        inquiry = get_object_or_404(WebsiteInquiry, pk=pk)
+        inq_no = inquiry.inquiry_no
+        inquiry.delete()
+        messages.info(request, f"Inquiry {inq_no} has been deleted.")
+        return redirect('dashboard:inquiry_list')
+
 
 
