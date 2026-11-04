@@ -8,6 +8,10 @@ gunicorn>=26.0.0
 # PostgreSQL adapter (production)
 psycopg2-binary>=2.9.9
 
+# MySQL adapter (production)
+pymysql>=1.1.0
+cryptography>=41.0.0
+
 # Database URL parsing (reads DATABASE_URL env var)
 dj-database-url>=2.1.0
 
