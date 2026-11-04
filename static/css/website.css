@@ -1017,13 +1017,13 @@ ol {
 
 .hero__float--germ {
     top: 13%;
-    left: -34px;
+    left: -22px;
     animation-delay: -1.5s;
 }
 
 .hero__float--growers {
     bottom: 16%;
-    right: -30px;
+    right: -18px;
     animation-delay: -3.4s;
 }
 
@@ -1106,7 +1106,7 @@ ol {
     position: relative;
     z-index: 5;
     margin-top: calc(clamp(28px, 4vw, 48px) * -1);
-    padding-bottom: 8px;
+    padding-bottom: 26px;
 }
 
 .stat-strip__card {
