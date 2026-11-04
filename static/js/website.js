@@ -395,4 +395,63 @@
         var checkedRating = document.querySelector('.rating-stars input[name="rating"]:checked');
         if (checkedRating) updateRatingHint(checkedRating.value);
     }
+
+    /* ---------------- Theme Switcher (Dark / Light) ---------------- */
+    var themeToggles = document.querySelectorAll('.theme-toggle');
+    var themePillStatuses = document.querySelectorAll('.theme-toggle__status');
+
+    function getPreferredTheme() {
+        var saved = null;
+        try {
+            saved = localStorage.getItem('ns_theme');
+        } catch (e) {}
+        if (saved === 'dark' || saved === 'light') return saved;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+    }
+
+    function applyTheme(theme, persist) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (persist) {
+            try {
+                localStorage.setItem('ns_theme', theme);
+            } catch (e) {}
+        }
+        var isDark = theme === 'dark';
+        themeToggles.forEach(function (btn) {
+            var title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+            btn.setAttribute('title', title);
+            btn.setAttribute('aria-label', title);
+            btn.setAttribute('aria-pressed', String(isDark));
+        });
+        themePillStatuses.forEach(function (statusEl) {
+            statusEl.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+        });
+    }
+
+    var initialTheme = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
+    applyTheme(initialTheme, false);
+
+    themeToggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            var nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme, true);
+        });
+    });
+
+    if (window.matchMedia) {
+        try {
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+                var saved = null;
+                try {
+                    saved = localStorage.getItem('ns_theme');
+                } catch (err) {}
+                if (!saved) {
+                    applyTheme(e.matches ? 'dark' : 'light', false);
+                }
+            });
+        } catch (e) {}
+    }
 })();

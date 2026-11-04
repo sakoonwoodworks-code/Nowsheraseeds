@@ -25,7 +25,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
 
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+        document.documentElement.classList.add('js');
+        (function () {
+            var saved = localStorage.getItem('ns_theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = saved || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <link rel="stylesheet" href="{% static 'css/website.css' %}?v=3">
 
     <script type="application/ld+json">
@@ -92,6 +100,10 @@
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.8h.01"/></symbol>
     <symbol id="i-star-outline" viewBox="0 0 24 24"><path d="m12 2.8 2.9 5.9 6.5 1-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.7l6.5-1Z"/></symbol>
     <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2.5v19"/><path d="M17 6.5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-floating-seed" viewBox="0 0 48 48"><path d="M24 4C14 14 8 24 8 32a16 16 0 0 0 32 0C40 24 34 14 24 4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M24 16v18M24 26c4-3 7-3 10-2M24 22c-4-3-7-3-10-2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-floating-hex" viewBox="0 0 48 48"><polygon points="24,4 42,14 42,34 24,44 6,34 6,14" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-floating-dots" viewBox="0 0 48 48"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="30" cy="6" r="2.5"/><circle cx="42" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="30" cy="18" r="2.5"/><circle cx="42" cy="18" r="2.5"/><circle cx="6" cy="30" r="2.5"/><circle cx="18" cy="30" r="2.5"/><circle cx="30" cy="30" r="2.5"/><circle cx="42" cy="30" r="2.5"/><circle cx="6" cy="42" r="2.5"/><circle cx="18" cy="42" r="2.5"/><circle cx="30" cy="42" r="2.5"/><circle cx="42" cy="42" r="2.5"/></symbol>
 </svg>
 
 <!-- ══════════════ Top utility bar ══════════════ -->
@@ -147,6 +159,11 @@
         </nav>
 
         <div class="header__actions">
+            <button class="theme-toggle" type="button" aria-label="Toggle dark and light theme" title="Switch theme">
+                <svg class="icon icon--theme-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+                <svg class="icon icon--theme-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            </button>
+
             <a class="header__phone" href="tel:+923039796032">
                 <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
                 <span>+92 303 9796032</span>
@@ -199,6 +216,14 @@
             <a class="mobile-nav__link" href="#why-choose-us">Why choose us <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
             <a class="mobile-nav__link" href="#feedback">Customer feedback <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
             <a class="mobile-nav__link" href="#contact">Contact &amp; booking <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <div class="mobile-nav__theme-row">
+                <span class="mobile-nav__theme-label">Display theme</span>
+                <button class="theme-toggle theme-toggle--pill" type="button" aria-label="Toggle dark and light theme">
+                    <svg class="icon icon--theme-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+                    <svg class="icon icon--theme-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                    <span class="theme-toggle__status">Switch Theme</span>
+                </button>
+            </div>
             <div class="mobile-nav__cta">
                 <a class="btn btn--wa" href="https://wa.me/923039796032?text=Hello%20Nowshera%20Seeds%20Corporation%2C%20I%20would%20like%20to%20enquire%20about%20seed%20availability" target="_blank" rel="noopener">
                     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Chat on WhatsApp
@@ -238,6 +263,14 @@
 
     <!-- ══════════════ Hero ══════════════ -->
     <section class="hero" id="home">
+        <div class="floating-shapes" aria-hidden="true">
+            <span class="shape shape--orb shape--orb-emerald shape--hero-1"></span>
+            <span class="shape shape--orb shape--orb-gold shape--hero-2"></span>
+            <span class="shape shape--ring shape--hero-ring"></span>
+            <span class="shape shape--seed shape--hero-seed"><svg class="shape__svg"><use href="#i-floating-seed"></use></svg></span>
+            <span class="shape shape--hex shape--hero-hex"><svg class="shape__svg"><use href="#i-floating-hex"></use></svg></span>
+            <span class="shape shape--dots shape--hero-dots"><svg class="shape__svg"><use href="#i-floating-dots"></use></svg></span>
+        </div>
         <div class="container hero__grid">
             <div class="hero__copy">
                 <span class="hero__badge">
@@ -349,6 +382,13 @@
 
     <!-- ══════════════ Crop categories ══════════════ -->
     <section class="section section--white" id="crops">
+        <div class="floating-shapes" aria-hidden="true">
+            <span class="shape shape--orb shape--orb-gold shape--crops-1"></span>
+            <span class="shape shape--orb shape--orb-emerald shape--crops-2"></span>
+            <span class="shape shape--ring shape--crops-ring"></span>
+            <span class="shape shape--seed shape--crops-seed"><svg class="shape__svg"><use href="#i-floating-seed"></use></svg></span>
+            <span class="shape shape--dots shape--crops-dots"><svg class="shape__svg"><use href="#i-floating-dots"></use></svg></span>
+        </div>
         <div class="container">
             <div class="section-head section-head--center" data-reveal>
                 <span class="eyebrow">Our portfolio</span>
@@ -403,6 +443,12 @@
 
     <!-- ══════════════ About ══════════════ -->
     <section class="section section--cream" id="about">
+        <div class="floating-shapes" aria-hidden="true">
+            <span class="shape shape--orb shape--orb-emerald shape--about-1"></span>
+            <span class="shape shape--orb shape--orb-gold shape--about-2"></span>
+            <span class="shape shape--ring shape--about-ring"></span>
+            <span class="shape shape--hex shape--about-hex"><svg class="shape__svg"><use href="#i-floating-hex"></use></svg></span>
+        </div>
         <div class="container about-grid">
             <div class="about-visual" data-reveal>
                 <div class="about-visual__main">
@@ -471,6 +517,13 @@
 
     <!-- ══════════════ Seed catalogue ══════════════ -->
     <section class="section section--white" id="seed-catalog">
+        <div class="floating-shapes" aria-hidden="true">
+            <span class="shape shape--orb shape--orb-emerald shape--cat-1"></span>
+            <span class="shape shape--orb shape--orb-gold shape--cat-2"></span>
+            <span class="shape shape--ring shape--cat-ring"></span>
+            <span class="shape shape--seed shape--cat-seed"><svg class="shape__svg"><use href="#i-floating-seed"></use></svg></span>
+            <span class="shape shape--dots shape--cat-dots"><svg class="shape__svg"><use href="#i-floating-dots"></use></svg></span>
+        </div>
         <div class="container">
             <div class="section-head" data-reveal>
                 <span class="eyebrow">Seed catalogue</span>
@@ -583,6 +636,12 @@
 
     <!-- ══════════════ Quality process ══════════════ -->
     <section class="section section--forest quality" id="quality-process">
+        <div class="floating-shapes" aria-hidden="true">
+            <span class="shape shape--orb shape--orb-emerald shape--qp-1"></span>
+            <span class="shape shape--orb shape--orb-gold shape--qp-2"></span>
+            <span class="shape shape--ring shape--qp-ring"></span>
+            <span class="shape shape--hex shape--qp-hex"><svg class="shape__svg"><use href="#i-floating-hex"></use></svg></span>
+        </div>
         <div class="container">
             <div class="section-head" data-reveal>
                 <span class="eyebrow">Quality assurance</span>
@@ -644,6 +703,12 @@
 
     <!-- ══════════════ Why choose us ══════════════ -->
     <section class="section section--cream" id="why-choose-us">
+        <div class="floating-shapes" aria-hidden="true">
+            <span class="shape shape--orb shape--orb-gold shape--why-1"></span>
+            <span class="shape shape--orb shape--orb-emerald shape--why-2"></span>
+            <span class="shape shape--seed shape--why-seed"><svg class="shape__svg"><use href="#i-floating-seed"></use></svg></span>
+            <span class="shape shape--dots shape--why-dots"><svg class="shape__svg"><use href="#i-floating-dots"></use></svg></span>
+        </div>
         <div class="container why-grid">
             <div data-reveal>
                 <span class="eyebrow">Why growers stay with us</span>
@@ -770,6 +835,12 @@
 
     <!-- ══════════════ Customer feedback ══════════════ -->
     <section class="section section--cream" id="feedback">
+        <div class="floating-shapes" aria-hidden="true">
+            <span class="shape shape--orb shape--orb-emerald shape--fb-1"></span>
+            <span class="shape shape--orb shape--orb-gold shape--fb-2"></span>
+            <span class="shape shape--ring shape--fb-ring"></span>
+            <span class="shape shape--hex shape--fb-hex"><svg class="shape__svg"><use href="#i-floating-hex"></use></svg></span>
+        </div>
         <div class="container">
             <div class="feedback-grid">
                 <div class="feedback-intro" data-reveal>
@@ -1154,6 +1225,12 @@
 
     <!-- ══════════════ Contact ══════════════ -->
     <section class="section section--cream" id="contact">
+        <div class="floating-shapes" aria-hidden="true">
+            <span class="shape shape--orb shape--orb-emerald shape--contact-1"></span>
+            <span class="shape shape--orb shape--orb-gold shape--contact-2"></span>
+            <span class="shape shape--ring shape--contact-ring"></span>
+            <span class="shape shape--seed shape--contact-seed"><svg class="shape__svg"><use href="#i-floating-seed"></use></svg></span>
+        </div>
         <div class="container contact-grid">
             <div data-reveal>
                 <span class="eyebrow">Contact &amp; booking</span>
@@ -1358,6 +1435,10 @@
 
 <!-- ══════════════ Floating actions ══════════════ -->
 <div class="float-actions">
+    <button class="float-btn float-btn--theme theme-toggle" type="button" aria-label="Toggle dark and light theme" title="Toggle theme (Light / Dark)">
+        <svg class="icon icon--theme-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon icon--theme-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+    </button>
     <a class="float-btn float-btn--wa" href="https://wa.me/923039796032?text=Hello%20Nowshera%20Seeds%20Corporation%2C%20I%20am%20interested%20in%20your%20certified%20seeds" target="_blank" rel="noopener" aria-label="Chat with Nowshera Seeds on WhatsApp" title="Chat on WhatsApp">
         <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
     </a>

@@ -141,7 +141,14 @@ ol {
 
 .section {
     position: relative;
+    overflow: hidden;
     padding-block: clamp(72px, 8.5vw, 116px);
+}
+
+.section > .container,
+.hero > .container {
+    position: relative;
+    z-index: 1;
 }
 
 .section--cream {
@@ -3530,4 +3537,1073 @@ a.contact-card:hover {
     .crops-grid {
         grid-template-columns: 1fr;
     }
+}
+
+
+/* ==========================================================================
+   Floating Ambient Background Shapes
+   ========================================================================== */
+.floating-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none !important;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.shape {
+    position: absolute;
+    pointer-events: none !important;
+    user-select: none;
+    will-change: transform;
+}
+
+/* Ambient gradient orbs */
+.shape--orb {
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: 0.45;
+}
+
+.shape--orb-emerald {
+    background: radial-gradient(circle, rgba(31, 157, 111, 0.42) 0%, rgba(31, 157, 111, 0) 70%);
+}
+
+.shape--orb-gold {
+    background: radial-gradient(circle, rgba(233, 189, 102, 0.38) 0%, rgba(216, 160, 60, 0) 70%);
+}
+
+/* Dashed geometric rings */
+.shape--ring {
+    border-radius: 50%;
+    border: 1.5px dashed rgba(23, 122, 88, 0.22);
+    animation: floatSpin 38s linear infinite;
+}
+
+/* Organic SVG motifs: Seed silhouette, Hex lattice, Dot matrix */
+.shape--seed,
+.shape--hex,
+.shape--dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(23, 122, 88, 0.22);
+}
+
+.shape__svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.shape--seed .shape__svg,
+.shape--hex .shape__svg {
+    fill: none;
+    stroke: currentColor;
+}
+
+.shape--dots .shape__svg {
+    fill: currentColor;
+}
+
+/* Keyframe animations */
+@keyframes floatSlow {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        transform: translateY(-24px) scale(1.06);
+    }
+}
+
+@keyframes floatReverse {
+    0% {
+        transform: translateY(0) scale(1.05);
+    }
+    100% {
+        transform: translateY(22px) scale(0.96);
+    }
+}
+
+@keyframes floatDrift {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate(10px, -16px) rotate(6deg);
+    }
+    100% {
+        transform: translate(-8px, 14px) rotate(-6deg);
+    }
+}
+
+@keyframes floatSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Per-section positions in periphery / empty spaces */
+/* Hero section */
+.shape--hero-1 {
+    top: 6%;
+    left: 3%;
+    width: 320px;
+    height: 320px;
+    animation: floatSlow 16s ease-in-out infinite alternate;
+}
+
+.shape--hero-2 {
+    bottom: 8%;
+    right: 5%;
+    width: 360px;
+    height: 360px;
+    animation: floatReverse 18s ease-in-out infinite alternate;
+}
+
+.shape--hero-ring {
+    top: 16%;
+    right: 14%;
+    width: 130px;
+    height: 130px;
+}
+
+.shape--hero-seed {
+    top: 36%;
+    left: 6%;
+    width: 54px;
+    height: 54px;
+    animation: floatDrift 14s ease-in-out infinite alternate;
+}
+
+.shape--hero-hex {
+    bottom: 20%;
+    left: 12%;
+    width: 48px;
+    height: 48px;
+    animation: floatSpin 26s linear infinite;
+}
+
+.shape--hero-dots {
+    top: 10%;
+    right: 26%;
+    width: 76px;
+    height: 76px;
+    opacity: 0.32;
+}
+
+/* Crop categories section */
+.shape--crops-1 {
+    top: 8%;
+    right: 2%;
+    width: 280px;
+    height: 280px;
+    animation: floatReverse 15s ease-in-out infinite alternate;
+}
+
+.shape--crops-2 {
+    bottom: 6%;
+    left: 2%;
+    width: 260px;
+    height: 260px;
+    animation: floatSlow 17s ease-in-out infinite alternate;
+}
+
+.shape--crops-seed {
+    top: 20%;
+    right: 8%;
+    width: 48px;
+    height: 48px;
+    animation: floatDrift 13s ease-in-out infinite alternate;
+}
+
+.shape--crops-hex {
+    bottom: 16%;
+    right: 15%;
+    width: 44px;
+    height: 44px;
+    animation: floatSpin 30s linear infinite;
+}
+
+/* About section */
+.shape--about-1 {
+    top: 12%;
+    left: 2%;
+    width: 290px;
+    height: 290px;
+    animation: floatSlow 17s ease-in-out infinite alternate;
+}
+
+.shape--about-2 {
+    bottom: 8%;
+    right: 3%;
+    width: 250px;
+    height: 250px;
+    animation: floatReverse 14s ease-in-out infinite alternate;
+}
+
+.shape--about-ring {
+    top: 18%;
+    left: 10%;
+    width: 110px;
+    height: 110px;
+}
+
+.shape--about-dots {
+    bottom: 22%;
+    right: 12%;
+    width: 66px;
+    height: 66px;
+    opacity: 0.32;
+}
+
+/* Seed catalog section */
+.shape--cat-1 {
+    top: 6%;
+    right: 2%;
+    width: 320px;
+    height: 320px;
+    animation: floatReverse 18s ease-in-out infinite alternate;
+}
+
+.shape--cat-2 {
+    bottom: 10%;
+    left: 2%;
+    width: 300px;
+    height: 300px;
+    animation: floatSlow 16s ease-in-out infinite alternate;
+}
+
+.shape--cat-ring {
+    bottom: 30%;
+    right: 6%;
+    width: 135px;
+    height: 135px;
+}
+
+.shape--cat-seed {
+    top: 15%;
+    left: 5%;
+    width: 50px;
+    height: 50px;
+    animation: floatDrift 15s ease-in-out infinite alternate;
+}
+
+.shape--cat-dots {
+    top: 22%;
+    right: 11%;
+    width: 72px;
+    height: 72px;
+    opacity: 0.3;
+}
+
+/* Quality assurance section */
+.shape--qp-1 {
+    top: 8%;
+    left: 3%;
+    width: 280px;
+    height: 280px;
+}
+
+.shape--qp-2 {
+    bottom: 6%;
+    right: 4%;
+    width: 300px;
+    height: 300px;
+}
+
+.shape--qp-ring {
+    top: 16%;
+    right: 9%;
+    width: 120px;
+    height: 120px;
+    border-color: rgba(233, 189, 102, 0.28);
+}
+
+.shape--qp-hex {
+    bottom: 18%;
+    left: 7%;
+    width: 52px;
+    height: 52px;
+    color: rgba(233, 189, 102, 0.35);
+    animation: floatSpin 28s linear infinite;
+}
+
+/* Why choose us section */
+.shape--why-1 {
+    top: 10%;
+    right: 3%;
+    width: 270px;
+    height: 270px;
+    animation: floatSlow 15s ease-in-out infinite alternate;
+}
+
+.shape--why-2 {
+    bottom: 12%;
+    left: 2%;
+    width: 250px;
+    height: 250px;
+    animation: floatReverse 16s ease-in-out infinite alternate;
+}
+
+.shape--why-seed {
+    top: 26%;
+    left: 7%;
+    width: 48px;
+    height: 48px;
+    animation: floatDrift 13s ease-in-out infinite alternate;
+}
+
+.shape--why-dots {
+    bottom: 20%;
+    right: 10%;
+    width: 68px;
+    height: 68px;
+    opacity: 0.3;
+}
+
+/* Customer feedback section */
+.shape--fb-1 {
+    top: 7%;
+    left: 2%;
+    width: 290px;
+    height: 290px;
+    animation: floatReverse 17s ease-in-out infinite alternate;
+}
+
+.shape--fb-2 {
+    bottom: 9%;
+    right: 2%;
+    width: 260px;
+    height: 260px;
+    animation: floatSlow 15s ease-in-out infinite alternate;
+}
+
+.shape--fb-ring {
+    top: 20%;
+    right: 8%;
+    width: 115px;
+    height: 115px;
+}
+
+.shape--fb-hex {
+    bottom: 15%;
+    left: 5%;
+    width: 46px;
+    height: 46px;
+    animation: floatSpin 25s linear infinite;
+}
+
+/* Contact section */
+.shape--contact-1 {
+    top: 8%;
+    right: 3%;
+    width: 280px;
+    height: 280px;
+    animation: floatSlow 17s ease-in-out infinite alternate;
+}
+
+.shape--contact-2 {
+    bottom: 6%;
+    left: 2%;
+    width: 260px;
+    height: 260px;
+    animation: floatReverse 15s ease-in-out infinite alternate;
+}
+
+.shape--contact-ring {
+    bottom: 26%;
+    right: 8%;
+    width: 125px;
+    height: 125px;
+}
+
+.shape--contact-seed {
+    top: 18%;
+    left: 6%;
+    width: 52px;
+    height: 52px;
+    animation: floatDrift 14s ease-in-out infinite alternate;
+}
+
+@media (max-width: 720px) {
+    .shape--orb {
+        filter: blur(40px);
+        opacity: 0.35;
+    }
+    .shape--hero-1,
+    .shape--cat-1 {
+        width: 220px;
+        height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shape,
+    .shape--ring,
+    .shape--seed,
+    .shape--hex {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   Dual Theme (Dark / Light) Controls
+   ========================================================================== */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: var(--white);
+    color: var(--forest-900);
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease),
+        transform 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.theme-toggle:hover {
+    background: var(--cream-100);
+    border-color: var(--green-600);
+    color: var(--green-600);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--green-600);
+    outline-offset: 2px;
+}
+
+.theme-toggle .icon {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s var(--ease);
+}
+
+.theme-toggle:hover .icon {
+    transform: rotate(15deg);
+}
+
+/* Light mode icon state: show moon, hide sun */
+.icon--theme-sun {
+    display: none;
+}
+
+.icon--theme-moon {
+    display: block;
+}
+
+/* Floating dock theme button */
+.float-btn--theme {
+    width: 46px;
+    height: 46px;
+    background: var(--white);
+    color: var(--forest-900);
+    border: 1.5px solid var(--line);
+    box-shadow: var(--shadow-sm);
+}
+
+.float-btn--theme:hover {
+    background: var(--cream-100);
+    border-color: var(--green-600);
+    color: var(--green-600);
+    transform: translateY(-3px) scale(1.06);
+}
+
+/* Mobile nav theme toggle pill */
+.mobile-nav__theme-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.mobile-nav__theme-label {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.theme-toggle--pill {
+    width: auto;
+    height: auto;
+    border-radius: 999px;
+    padding: 8px 16px;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.theme-toggle--pill .icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* ==========================================================================
+   Dark Theme System: [data-theme="dark"]
+   ========================================================================== */
+[data-theme="dark"] {
+    --forest-950: #040e0b;
+    --forest-900: #071913;
+    --forest-800: #0e271f;
+    --forest-700: #14382c;
+    --green-600: #29be8a;
+    --green-500: #33dc9e;
+    --green-100: rgba(41, 190, 138, 0.16);
+    --green-50: rgba(41, 190, 138, 0.1);
+
+    --gold-600: #d69e38;
+    --gold-500: #eeb850;
+    --gold-400: #f6cd77;
+    --gold-100: rgba(238, 184, 80, 0.14);
+
+    --cream-50: #0a1411;
+    --cream-100: #0f1d19;
+    --cream-200: #152620;
+
+    --ink: #f2f7f4;
+    --ink-soft: #d3e1db;
+    --muted: #93a89e;
+    --muted-light: #70857c;
+
+    --line: #1c322a;
+    --line-soft: rgba(255, 255, 255, 0.08);
+
+    --white: #11201b;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 4px 14px -6px rgba(0, 0, 0, 0.55);
+    --shadow-md: 0 18px 40px -20px rgba(0, 0, 0, 0.72);
+    --shadow-lg: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+/* Dark mode icon swap: show sun, hide moon */
+[data-theme="dark"] .icon--theme-sun {
+    display: block;
+    color: var(--gold-400);
+}
+
+[data-theme="dark"] .icon--theme-moon {
+    display: none;
+}
+
+/* Header & navigation in dark mode */
+[data-theme="dark"] .site-header {
+    background: rgba(10, 20, 17, 0.88);
+    border-bottom-color: var(--line);
+}
+
+[data-theme="dark"] .site-header.is-scrolled {
+    background: rgba(10, 20, 17, 0.96);
+    box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="dark"] .brand__mark {
+    background: #0d1a15;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .brand__name {
+    color: #f2f7f4;
+}
+
+[data-theme="dark"] .main-nav__link {
+    color: var(--ink-soft);
+}
+
+[data-theme="dark"] .main-nav__link:hover,
+[data-theme="dark"] .main-nav__link.is-active {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .header__phone {
+    color: var(--ink-soft);
+}
+
+[data-theme="dark"] .header__phone:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .nav-toggle {
+    background: var(--white);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+[data-theme="dark"] .account__toggle {
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .account__toggle:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--green-600);
+}
+
+[data-theme="dark"] .account__menu {
+    background: #11201b;
+    border-color: var(--line);
+    box-shadow: var(--shadow-lg);
+}
+
+[data-theme="dark"] .account__item {
+    color: var(--ink-soft);
+}
+
+[data-theme="dark"] .account__item:hover {
+    background: var(--cream-200);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .mobile-nav {
+    background: #0b1612;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .mobile-nav__link {
+    color: var(--ink);
+    border-color: var(--line-soft);
+}
+
+/* Theme toggle in dark mode */
+[data-theme="dark"] .theme-toggle {
+    background: #11201b;
+    border-color: var(--line);
+    color: var(--gold-400);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+    background: #162922;
+    border-color: var(--gold-400);
+    color: var(--gold-400);
+}
+
+[data-theme="dark"] .float-btn--theme {
+    background: #11201b;
+    border-color: var(--line);
+    color: var(--gold-400);
+}
+
+[data-theme="dark"] .float-btn--theme:hover {
+    background: #162922;
+    border-color: var(--gold-400);
+    color: var(--gold-400);
+}
+
+[data-theme="dark"] .float-btn--top {
+    background: #11201b;
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+[data-theme="dark"] .float-btn--top:hover {
+    background: #162922;
+    border-color: var(--green-600);
+}
+
+/* Hero section in dark mode */
+[data-theme="dark"] .hero::before {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+[data-theme="dark"] .hero__badge {
+    background: #11201b;
+    border-color: var(--line);
+    color: var(--ink-soft);
+}
+
+[data-theme="dark"] .hero h1 {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .hero__text strong {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .hero__trust-item {
+    color: var(--muted);
+}
+
+[data-theme="dark"] .hero__float {
+    background: rgba(17, 32, 27, 0.94);
+    border-color: var(--line);
+    box-shadow: var(--shadow-lg);
+}
+
+[data-theme="dark"] .hero__float-value {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .hero__seal {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Sections & cards */
+[data-theme="dark"] .stat-strip__card {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .stat__value {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .stat__icon {
+    background: rgba(41, 190, 138, 0.14);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .crop-card {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .crop-card:hover {
+    border-color: var(--green-600);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .crop-card__icon {
+    background: rgba(41, 190, 138, 0.12);
+    border-color: rgba(41, 190, 138, 0.22);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .crop-card__name {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .about-visual__badge {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .about-copy p strong,
+[data-theme="dark"] .checklist strong {
+    color: var(--ink);
+}
+
+/* Catalog in dark mode */
+[data-theme="dark"] .catalog-toolbar {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .search input {
+    background: #091310;
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+[data-theme="dark"] .search input:focus {
+    background: #0d1a15;
+    border-color: var(--green-500);
+}
+
+[data-theme="dark"] .search__clear {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--muted);
+}
+
+[data-theme="dark"] .chip {
+    background: #11201b;
+    border-color: var(--line);
+    color: var(--ink-soft);
+}
+
+[data-theme="dark"] .chip:hover {
+    border-color: var(--green-500);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .chip.is-active {
+    background: var(--green-600);
+    border-color: var(--green-600);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .chip--sub {
+    background: #0c1713;
+    border-color: var(--line);
+    color: var(--muted);
+}
+
+[data-theme="dark"] .chip--sub:hover {
+    border-color: var(--green-500);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .chip--sub.is-active {
+    background: var(--green-600);
+    border-color: var(--green-600);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .catalog-meta strong {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .seed-card {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .seed-card:hover {
+    border-color: var(--green-600);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .seed-card__head {
+    background: linear-gradient(180deg, #152620, #11201b);
+    border-color: var(--line-soft);
+}
+
+[data-theme="dark"] .seed-card__name {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .seed-card__badge {
+    background: rgba(238, 184, 80, 0.15);
+    border-color: rgba(238, 184, 80, 0.32);
+    color: var(--gold-400);
+}
+
+[data-theme="dark"] .seed-card__spec {
+    border-color: var(--line-soft);
+}
+
+[data-theme="dark"] .seed-card__spec dt {
+    color: var(--muted);
+}
+
+[data-theme="dark"] .seed-card__spec dd {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .seed-card__foot {
+    border-color: var(--line-soft);
+}
+
+[data-theme="dark"] .seed-card__status {
+    background: rgba(41, 190, 138, 0.14);
+    border-color: rgba(41, 190, 138, 0.25);
+    color: var(--green-500);
+}
+
+/* Why choose us in dark mode */
+[data-theme="dark"] .feature__icon {
+    background: #11201b;
+    border-color: var(--line);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .feature h3 {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .support-card {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .support-card:hover {
+    border-color: var(--green-600);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .support-card h3 {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .support-icon {
+    background: rgba(41, 190, 138, 0.12);
+    border-color: rgba(41, 190, 138, 0.2);
+    color: var(--green-500);
+}
+
+/* Feedback in dark mode */
+[data-theme="dark"] .feedback-proof {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .feedback-proof__text strong {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .feedback-card {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .feedback-card:hover {
+    border-color: var(--green-600);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .feedback-card--featured {
+    background: linear-gradient(135deg, #13241e 0%, #0e1c17 100%);
+}
+
+[data-theme="dark"] .feedback-quote {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .feedback-tag {
+    background: #0c1813;
+    border-color: var(--line);
+    color: var(--muted);
+}
+
+[data-theme="dark"] .feedback-avatar {
+    background: rgba(41, 190, 138, 0.16);
+    border-color: rgba(41, 190, 138, 0.26);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .feedback-name {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .feedback-verified {
+    background: rgba(41, 190, 138, 0.16);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .feedback-form-card {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .feedback-form-head h3 {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .rating-stars label {
+    color: #2b453a;
+}
+
+/* FAQ in dark mode */
+[data-theme="dark"] .faq-help {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .faq-help__icon {
+    background: rgba(41, 190, 138, 0.12);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .faq-help a {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .faq-item {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .faq-item[open] {
+    border-color: var(--green-600);
+}
+
+[data-theme="dark"] .faq-item summary {
+    color: var(--ink);
+}
+
+/* Contact & forms in dark mode */
+[data-theme="dark"] .contact-card {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .contact-card:hover {
+    border-color: var(--green-600);
+}
+
+[data-theme="dark"] .contact-card__icon {
+    background: rgba(41, 190, 138, 0.12);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .contact-card strong {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .contact-hours {
+    background: rgba(41, 190, 138, 0.1);
+    border-color: rgba(41, 190, 138, 0.22);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .inquiry-card {
+    background: #11201b;
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .inquiry-card__head h3 {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .inquiry-card__pill {
+    background: rgba(41, 190, 138, 0.12);
+    border-color: rgba(41, 190, 138, 0.24);
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .field label {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field select,
+[data-theme="dark"] .field textarea {
+    background: #091310;
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+[data-theme="dark"] .field input:focus,
+[data-theme="dark"] .field select:focus,
+[data-theme="dark"] .field textarea:focus {
+    background: #0d1a15;
+    border-color: var(--green-500);
+}
+
+/* Floating shapes enhanced glow in dark mode */
+[data-theme="dark"] .shape--orb-emerald {
+    background: radial-gradient(circle, rgba(41, 190, 138, 0.28) 0%, rgba(41, 190, 138, 0) 70%);
+}
+
+[data-theme="dark"] .shape--orb-gold {
+    background: radial-gradient(circle, rgba(238, 184, 80, 0.24) 0%, rgba(238, 184, 80, 0) 70%);
+}
+
+[data-theme="dark"] .shape--ring {
+    border-color: rgba(41, 190, 138, 0.28);
+}
+
+[data-theme="dark"] .shape--seed,
+[data-theme="dark"] .shape--hex,
+[data-theme="dark"] .shape--dots {
+    color: rgba(41, 190, 138, 0.3);
+}
+
+[data-theme="dark"] .shape--qp-ring {
+    border-color: rgba(238, 184, 80, 0.32);
+}
+
+[data-theme="dark"] .shape--qp-hex {
+    color: rgba(238, 184, 80, 0.38);
 }
