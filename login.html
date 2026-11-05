@@ -23,6 +23,15 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/static/css/style.css">
 
+    <script>
+        (function () {
+            var saved = localStorage.getItem('ns_theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = saved || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
     <style>
         :root {
             --brand-green: #0a523a;
@@ -130,6 +139,54 @@
         .back-link:hover {
             color: #ffffff;
             text-decoration: underline;
+        }
+
+        /* Dark mode support */
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, #040e0b 0%, #071913 50%, #0d271e 100%);
+            color: #f2f7f4;
+        }
+        [data-theme="dark"] .card-custom {
+            background: #0f201a;
+            border-color: rgba(51, 220, 158, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+        }
+        [data-theme="dark"] .text-emerald {
+            color: #33dc9e;
+        }
+        [data-theme="dark"] .portal-card {
+            background: #091410;
+            border-color: #1e392e;
+            color: #f2f7f4;
+        }
+        [data-theme="dark"] .portal-card.active-portal {
+            background-color: rgba(16, 185, 129, 0.15) !important;
+            border-color: #10b981 !important;
+        }
+        [data-theme="dark"] .portal-card.active-trading {
+            background-color: rgba(59, 130, 246, 0.15) !important;
+            border-color: #3b82f6 !important;
+        }
+        [data-theme="dark"] .form-control {
+            background: #08120e;
+            border-color: #1e392e;
+            color: #f2f7f4;
+        }
+        [data-theme="dark"] .form-control:focus {
+            background: #0b1a14;
+            border-color: #33dc9e;
+            color: #ffffff;
+        }
+        [data-theme="dark"] .input-group-text {
+            background: #0b1813;
+            border-color: #1e392e;
+            color: #93a89e;
+        }
+        [data-theme="dark"] .form-label.text-dark {
+            color: #f2f7f4 !important;
+        }
+        [data-theme="dark"] .border-top {
+            border-color: #1e392e !important;
         }
     </style>
 </head>

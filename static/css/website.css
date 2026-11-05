@@ -4135,6 +4135,47 @@ a.contact-card:hover {
     background: rgba(255, 255, 255, 0.06);
 }
 
+/* Outline buttons in dark mode */
+[data-theme="dark"] .btn--outline {
+    --btn-bg: rgba(255, 255, 255, 0.06);
+    --btn-fg: var(--ink);
+    --btn-border: rgba(255, 255, 255, 0.25);
+}
+
+[data-theme="dark"] .btn--outline:hover {
+    --btn-bg: rgba(41, 190, 138, 0.18);
+    --btn-fg: #ffffff;
+    --btn-border: var(--green-500);
+}
+
+/* High-contrast Portal sign in button in header & mobile navigation */
+[data-theme="dark"] .header__actions .btn--outline,
+[data-theme="dark"] .mobile-nav__cta .btn--outline {
+    --btn-bg: rgba(41, 190, 138, 0.16);
+    --btn-fg: #ffffff;
+    --btn-border: rgba(51, 220, 158, 0.45);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .header__actions .btn--outline:hover,
+[data-theme="dark"] .mobile-nav__cta .btn--outline:hover {
+    --btn-bg: var(--green-600);
+    --btn-fg: #ffffff;
+    --btn-border: var(--green-500);
+    box-shadow: 0 8px 24px -4px rgba(41, 190, 138, 0.65);
+}
+
+[data-theme="dark"] .header__actions .btn--outline .icon,
+[data-theme="dark"] .mobile-nav__cta .btn--outline .icon {
+    color: var(--gold-400);
+    transition: color 0.25s var(--ease);
+}
+
+[data-theme="dark"] .header__actions .btn--outline:hover .icon,
+[data-theme="dark"] .mobile-nav__cta .btn--outline:hover .icon {
+    color: #ffffff;
+}
+
 [data-theme="dark"] .nav-toggle {
     background: var(--white);
     border-color: var(--line);
