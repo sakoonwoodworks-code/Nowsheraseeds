@@ -16,8 +16,11 @@ SECRET_KEY = os.environ.get(
     'django-insecure-seed-erp-enterprise-key-change-in-production-#8!92@'
 )
 
-# DEBUG is True locally unless the environment variable says otherwise.
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+# Production check: automatically default DEBUG to False on Render/production
+if 'RENDER' in os.environ or os.environ.get('DATABASE_URL'):
+    DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1')
+else:
+    DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 # ALLOWED_HOSTS: read from env (comma-separated), always include onrender.com host.
 _allowed_hosts_env = os.environ.get('ALLOWED_HOSTS', '')
