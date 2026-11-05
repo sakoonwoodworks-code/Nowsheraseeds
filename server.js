@@ -7,10 +7,11 @@ const url = require('url');
 let db = null;
 try {
     db = require('./config/database');
-    if (process.env.DB_NAME && process.env.DB_USER) {
+    if (process.env.DATABASE_URL || (process.env.DB_NAME && process.env.DB_USER)) {
         db.getConnection()
             .then(conn => {
-                console.log(`✅ Connected to Hostinger MySQL Database: ${process.env.DB_NAME}`);
+                const targetDb = process.env.DB_NAME || 'DATABASE_URL';
+                console.log(`✅ Connected to Hostinger MySQL Database: ${targetDb}`);
                 conn.release();
             })
             .catch(err => {
