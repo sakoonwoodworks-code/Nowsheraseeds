@@ -121,7 +121,15 @@ import dj_database_url  # noqa: E402
 _database_url = os.environ.get('DATABASE_URL', '')
 _db_name = os.environ.get('DB_NAME', '')
 
-if _db_name:
+if _database_url:
+    DATABASES = {
+        'default': dj_database_url.parse(
+            _database_url,
+            conn_max_age=600,
+            conn_health_checks=True,
+        )
+    }
+elif _db_name:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
@@ -134,14 +142,6 @@ if _db_name:
                 'charset': 'utf8mb4',
             }
         }
-    }
-elif _database_url:
-    DATABASES = {
-        'default': dj_database_url.parse(
-            _database_url,
-            conn_max_age=600,
-            conn_health_checks=True,
-        )
     }
 else:
     # Local development: keep using SQLite
