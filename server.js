@@ -58,9 +58,11 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    // Default to index.html for root
+    // Route mappings
     if (pathname === '/' || pathname === '') {
         pathname = '/index.html';
+    } else if (pathname === '/login' || pathname === '/login/') {
+        pathname = '/login.html';
     }
 
     const safePath = path.normalize(pathname).replace(/^(\.\.[\/\\])+/, '');
@@ -68,7 +70,14 @@ const server = http.createServer((req, res) => {
 
     fs.stat(filePath, (err, stats) => {
         if (err || !stats.isFile()) {
-            // Fallback to index.html
+            const ext = path.extname(pathname).toLowerCase();
+            // If requesting a missing asset (image, css, js, font), return 404
+            if (ext && ext !== '.html') {
+                res.writeHead(404, { 'Content-Type': 'text/plain' });
+                res.end('404 Not Found');
+                return;
+            }
+            // Fallback to index.html for SPA routes
             filePath = path.join(PUBLIC_DIR, 'index.html');
         }
 
