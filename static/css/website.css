@@ -4531,8 +4531,115 @@ a.contact-card:hover {
     color: var(--ink);
 }
 
+[data-theme="dark"] .feedback-form-head p {
+    color: var(--ink-soft);
+}
+
+/* Feedback alert boxes in dark mode - High contrast & crystal clear readability */
+[data-theme="dark"] .feedback-alert {
+    border-width: 1px;
+    border-style: solid;
+}
+
+[data-theme="dark"] .feedback-alert--success {
+    background: rgba(41, 190, 138, 0.16);
+    border-color: rgba(51, 220, 158, 0.45);
+    color: #e2f5ee;
+}
+
+[data-theme="dark"] .feedback-alert--success strong {
+    color: #33dc9e;
+}
+
+[data-theme="dark"] .feedback-alert--success .icon {
+    color: #33dc9e;
+}
+
+[data-theme="dark"] .feedback-alert--error {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fee2e2;
+}
+
+[data-theme="dark"] .feedback-alert--error strong {
+    color: #f87171;
+}
+
+[data-theme="dark"] .feedback-alert--error .icon {
+    color: #f87171;
+}
+
+[data-theme="dark"] .feedback-alert--info {
+    background: rgba(238, 184, 80, 0.16);
+    border-color: rgba(246, 205, 119, 0.45);
+    color: #fef9c3;
+}
+
+[data-theme="dark"] .feedback-alert--info strong {
+    color: #f6cd77;
+}
+
+[data-theme="dark"] .feedback-alert--info .icon {
+    color: #f6cd77;
+}
+
 [data-theme="dark"] .rating-stars label {
     color: #2b453a;
+}
+
+[data-theme="dark"] .rating-hint {
+    color: var(--gold-400);
+}
+
+[data-theme="dark"] .field__label {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .field__hint {
+    color: var(--ink-soft);
+}
+
+[data-theme="dark"] .form-note {
+    color: var(--ink-soft);
+}
+
+[data-theme="dark"] .form-note .icon {
+    color: var(--green-500);
+}
+
+/* Flash message notification banners in dark mode */
+[data-theme="dark"] .flash {
+    background: rgba(41, 190, 138, 0.16);
+    border-color: rgba(51, 220, 158, 0.4);
+    color: #e2f5ee;
+}
+
+[data-theme="dark"] .flash__body strong {
+    color: #33dc9e;
+}
+
+[data-theme="dark"] .flash__close {
+    color: var(--muted);
+}
+
+[data-theme="dark"] .flash__close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* Seed card links and badges in dark mode */
+[data-theme="dark"] .seed-card__wa {
+    color: var(--green-500);
+}
+
+[data-theme="dark"] .seed-card__wa:hover {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .seed-card__badge--live {
+    background: rgba(41, 190, 138, 0.16);
+    border-color: rgba(41, 190, 138, 0.35);
+    color: var(--green-500);
 }
 
 /* FAQ in dark mode */
@@ -4561,6 +4668,10 @@ a.contact-card:hover {
 
 [data-theme="dark"] .faq-item summary {
     color: var(--ink);
+}
+
+[data-theme="dark"] .faq-item__body {
+    color: var(--ink-soft);
 }
 
 /* Contact & forms in dark mode */
