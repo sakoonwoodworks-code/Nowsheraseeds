@@ -1,12 +1,12 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth import login, logout, authenticate, update_session_auth_hash
 from django.contrib.auth.views import LoginView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, View
 from django.urls import reverse_lazy
 from django.contrib import messages
 from .models import User, Role, AuditLog, UserPermission, MODULE_CHOICES
-from .forms import CustomUserCreationForm, CustomUserChangeForm
+from .forms import CustomUserCreationForm, CustomUserChangeForm, AdminPasswordChangeForm
 from django.http import JsonResponse
 
 def log_activity(user, action, module, description, request=None):
@@ -74,7 +74,8 @@ class UserLogoutView(View):
 
 class AdminRequiredMixin(UserPassesTestMixin):
     def test_func(self):
-        return self.request.user.is_authenticated and self.request.user.is_admin()
+        user = self.request.user
+        return user.is_authenticated and (user.is_superuser or user.is_admin())
 
     def handle_no_permission(self):
         if not self.request.user.is_authenticated:
@@ -178,3 +179,38 @@ class UserPermissionView(LoginRequiredMixin, AdminRequiredMixin, View):
         log_activity(request.user, 'UPDATE', 'Accounts', f"Updated module permissions for user {user.username}", request)
         messages.success(request, f"Permissions for {user.username} updated successfully!")
         return redirect('accounts:user_permissions', pk=pk)
+
+
+class UserPasswordChangeView(LoginRequiredMixin, AdminRequiredMixin, View):
+    """Admin/superuser view to change or reset password for any system user."""
+    template_name = 'accounts/user_password_change.html'
+
+    def get(self, request, pk):
+        target_user = get_object_or_404(User, pk=pk)
+        form = AdminPasswordChangeForm(user=target_user)
+        return render(request, self.template_name, {
+            'target_user': target_user,
+            'form': form
+        })
+
+    def post(self, request, pk):
+        target_user = get_object_or_404(User, pk=pk)
+        form = AdminPasswordChangeForm(user=target_user, data=request.POST)
+        if form.is_valid():
+            form.save()
+            if request.user.pk == target_user.pk:
+                update_session_auth_hash(request, form.user)
+            log_activity(
+                request.user,
+                'UPDATE',
+                'Accounts',
+                f"Changed password for user {target_user.username}",
+                request
+            )
+            messages.success(request, f"Password for user '{target_user.username}' has been updated successfully!")
+            return redirect('accounts:user_list')
+        return render(request, self.template_name, {
+            'target_user': target_user,
+            'form': form
+        })
+

@@ -51,8 +51,9 @@
                         <td>{{ u.phone|default:"-" }}</td>
                         <td><span class="badge {% if u.is_active %}bg-success{% else %}bg-danger{% endif %}">{% if u.is_active %}Active{% else %}Disabled{% endif %}</span></td>
                         <td>
-                            <a href="{% url 'accounts:user_update' u.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i> Edit</a>
-                            <a href="{% url 'accounts:user_permissions' u.pk %}" class="btn btn-sm btn-outline-warning ms-1" title="Manage Permissions"><i class="fas fa-lock"></i> Perms</a>
+                            <a href="{% url 'accounts:user_update' u.pk %}" class="btn btn-sm btn-outline-secondary" title="Edit User Details"><i class="fas fa-edit"></i> Edit</a>
+                            <a href="{% url 'accounts:user_password_change' u.pk %}" class="btn btn-sm btn-outline-warning ms-1" title="Change User Password"><i class="fas fa-key"></i> Password</a>
+                            <a href="{% url 'accounts:user_permissions' u.pk %}" class="btn btn-sm btn-outline-info ms-1" title="Manage Permissions"><i class="fas fa-lock"></i> Perms</a>
                         </td>
                     </tr>
                 {% empty %}
