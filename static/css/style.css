@@ -414,3 +414,29 @@ body {
     body { background: #fff !important; color: #000 !important; }
     .card-custom { border: none !important; box-shadow: none !important; }
 }
+
+/* ── Modal Stability & Anti-Flicker ── */
+.modal {
+    -webkit-font-smoothing: antialiased;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+.modal-dialog {
+    transform: translateZ(0);
+}
+
+.modal-backdrop {
+    transform: translateZ(0);
+}
+
+/* When a modal is active, disable background card transforms and hover transitions to prevent paint jitter */
+body.modal-open .card-custom,
+body.modal-open .card-custom:hover,
+body.modal-open .table-custom tbody tr,
+body.modal-open .table-custom tbody tr:hover {
+    transform: none !important;
+    transition: none !important;
+}
+

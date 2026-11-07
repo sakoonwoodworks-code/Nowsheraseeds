@@ -177,51 +177,6 @@
                             </button>
                         </form>
                         {% endif %}
-
-                        <!-- Status Update Modal -->
-                        <div class="modal fade text-start" id="editModal{{ inq.id }}" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <form method="POST" action="{% url 'dashboard:inquiry_update_status' inq.id %}">
-                                        {% csrf_token %}
-                                        <div class="modal-header">
-                                            <h5 class="modal-title fw-bold">Update Inquiry {{ inq.inquiry_no }}</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <div class="mb-3">
-                                                <label class="form-label small fw-bold">Farmer Name</label>
-                                                <input type="text" class="form-control" value="{{ inq.name }}" disabled>
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label small fw-bold">Mobile Number</label>
-                                                <input type="text" class="form-control" value="{{ inq.phone }}" disabled>
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label small fw-bold">Seed Variety</label>
-                                                <input type="text" class="form-control" value="{{ inq.crop_interest }}" disabled>
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label small fw-bold">Status</label>
-                                                <select name="status" class="form-select">
-                                                    {% for code, label in status_choices %}
-                                                    <option value="{{ code }}" {% if inq.status == code %}selected{% endif %}>{{ label }}</option>
-                                                    {% endfor %}
-                                                </select>
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label small fw-bold">Internal Follow-up Notes</label>
-                                                <textarea name="internal_notes" rows="3" class="form-control" placeholder="Add follow-up call notes, quotation details...">{{ inq.internal_notes|default:"" }}</textarea>
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                            <button type="submit" class="btn btn-success fw-bold">Save Status</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
                     </td>
                 </tr>
                 {% empty %}
@@ -237,4 +192,51 @@
         </table>
     </div>
 </div>
+
+<!-- Status Update Modals (Rendered outside table to prevent hover & transform flicker) -->
+{% for inq in inquiries %}
+<div class="modal fade text-start" id="editModal{{ inq.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="{% url 'dashboard:inquiry_update_status' inq.id %}">
+                {% csrf_token %}
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Update Inquiry {{ inq.inquiry_no }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Farmer Name</label>
+                        <input type="text" class="form-control" value="{{ inq.name }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Mobile Number</label>
+                        <input type="text" class="form-control" value="{{ inq.phone }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Seed Variety</label>
+                        <input type="text" class="form-control" value="{{ inq.crop_interest }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Status</label>
+                        <select name="status" class="form-select">
+                            {% for code, label in status_choices %}
+                            <option value="{{ code }}" {% if inq.status == code %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Internal Follow-up Notes</label>
+                        <textarea name="internal_notes" rows="3" class="form-control" placeholder="Add follow-up call notes, quotation details...">{{ inq.internal_notes|default:"" }}</textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success fw-bold">Save Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
 {% endblock %}
