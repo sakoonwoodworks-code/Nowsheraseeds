@@ -1,31 +1,69 @@
 {% extends 'trading/base_trading.html' %}
 {% load humanize %}
 
-{% block title %}Trading Reports & Performance Analytics{% endblock %}
+{% block title %}Trading Reports & Party Ledger | Mian Traders{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <h4 class="fw-bold mb-1"><i class="fas fa-file-contract text-primary me-2"></i> Trading Performance Reports</h4>
-        <p class="text-muted small mb-0">Generate, filter, and export trading performance statistics, Win/Loss metrics, deposits, and P&L history.</p>
+        <h4 class="fw-bold mb-1"><i class="fas fa-file-contract text-primary me-2"></i> Trading Reports & Party Ledger</h4>
+        <p class="text-muted small mb-0">Sales Report, Purchase Report, Gate Pass Report, and Individual Buyer / Supplier Total Ledger with filtered Excel & PDF downloads.</p>
     </div>
-    <div class="d-flex gap-2">
-        <a href="{% url 'trading:export_csv' %}" class="btn btn-outline-secondary btn-sm"><i class="fas fa-file-csv me-1"></i> Export CSV</a>
-        <a href="{% url 'trading:export_excel' %}" class="btn btn-outline-success btn-sm"><i class="fas fa-file-excel me-1"></i> Export Excel</a>
-        <a href="{% url 'trading:export_pdf' %}" class="btn btn-outline-danger btn-sm"><i class="fas fa-file-pdf me-1"></i> Export PDF Report</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="?report_type={{ report_type|urlencode }}&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}&export=excel"
+           class="btn btn-outline-success btn-sm fw-semibold">
+            <i class="fas fa-file-excel me-1"></i> Download Filtered Excel
+        </a>
+        <a href="?report_type={{ report_type|urlencode }}&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}&export=pdf"
+           class="btn btn-outline-danger btn-sm fw-semibold" target="_blank">
+            <i class="fas fa-file-pdf me-1"></i> Download Filtered PDF
+        </a>
     </div>
 </div>
 
-<!-- Report Filters -->
+<!-- Report Filter Controls -->
 <div class="card border-0 shadow-sm rounded-3 p-4 bg-white mb-4">
-    <h5 class="fw-bold text-dark mb-3"><i class="fas fa-filter text-primary me-2"></i> Report Filter Controls</h5>
-    <form method="GET" class="row g-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold text-dark mb-0"><i class="fas fa-filter text-primary me-2"></i> Report & Party Ledger Filters</h5>
+        {% if has_active_filters %}
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
+                <i class="fas fa-check-circle me-1"></i> Filters Active
+            </span>
+        {% endif %}
+    </div>
+
+    <form method="GET" id="tradingReportFilterForm" class="row g-3">
         <div class="col-md-3">
-            <label class="form-label small fw-semibold">Trading Account</label>
-            <select name="account" class="form-select form-select-sm">
-                <option value="">-- All Accounts --</option>
-                {% for a in accounts %}
-                    <option value="{{ a.id }}" {% if acc_id == a.id|stringformat:"s" %}selected{% endif %}>{{ a.name }}</option>
+            <label class="form-label small fw-semibold">Report Section</label>
+            <select name="report_type" class="form-select form-select-sm">
+                <option value="all" {% if report_type == 'all' %}selected{% endif %}>All Reports (Sales, Purchase, Gate Pass & Ledger)</option>
+                <option value="sales" {% if report_type == 'sales' %}selected{% endif %}>Sales Report Only</option>
+                <option value="purchase" {% if report_type == 'purchase' %}selected{% endif %}>Purchase Report Only</option>
+                <option value="gatepass" {% if report_type == 'gatepass' %}selected{% endif %}>Gate Pass Report Only</option>
+                <option value="ledger" {% if report_type == 'ledger' %}selected{% endif %}>Buyer / Supplier Ledger Only</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Party Role</label>
+            <select name="party_type" id="id_party_type" class="form-select form-select-sm">
+                <option value="" {% if not party_type %}selected{% endif %}>-- All Parties --</option>
+                <option value="buyer" {% if party_type == 'buyer' %}selected{% endif %}>Buyer (Customer)</option>
+                <option value="supplier" {% if party_type == 'supplier' %}selected{% endif %}>Supplier (Grower)</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Buyer / Supplier (Total Ledger)</label>
+            <select name="party" id="id_party_select" class="form-select form-select-sm">
+                <option value="">-- All Buyers & Suppliers --</option>
+                {% for p in party_options %}
+                    <option value="{{ p.name }}"
+                            data-buyer="{{ p.is_buyer|yesno:'1,0' }}"
+                            data-supplier="{{ p.is_supplier|yesno:'1,0' }}"
+                            {% if party|lower == p.name|lower %}selected{% endif %}>
+                        {{ p.name }} ({{ p.role_label }})
+                    </option>
                 {% endfor %}
             </select>
         </div>
@@ -41,101 +79,588 @@
         </div>
 
         <div class="col-md-2">
-            <label class="form-label small fw-semibold">Market Type</label>
-            <select name="market_type" class="form-select form-select-sm">
-                <option value="">-- All Markets --</option>
-                <option value="Forex" {% if market_type == 'Forex' %}selected{% endif %}>Forex</option>
-                <option value="Crypto" {% if market_type == 'Crypto' %}selected{% endif %}>Crypto</option>
-                <option value="Gold" {% if market_type == 'Gold' %}selected{% endif %}>Gold & Metals</option>
-                <option value="Indices" {% if market_type == 'Indices' %}selected{% endif %}>Indices</option>
-                <option value="Stocks" {% if market_type == 'Stocks' %}selected{% endif %}>Stocks</option>
+            <label class="form-label small fw-semibold">Payment Status</label>
+            <select name="status" class="form-select form-select-sm">
+                <option value="">-- All Statuses --</option>
+                <option value="Paid" {% if status == 'Paid' %}selected{% endif %}>Paid</option>
+                <option value="Partial" {% if status == 'Partial' %}selected{% endif %}>Partially Paid</option>
+                <option value="Unpaid" {% if status == 'Unpaid' %}selected{% endif %}>Unpaid</option>
             </select>
         </div>
 
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Gate Pass Type</label>
+            <select name="pass_type" class="form-select form-select-sm">
+                <option value="">-- All Gate Passes --</option>
+                <option value="Inward" {% if pass_type == 'Inward' %}selected{% endif %}>Inward (Receipt)</option>
+                <option value="Outward" {% if pass_type == 'Outward' %}selected{% endif %}>Outward (Dispatch)</option>
+            </select>
+        </div>
+
+        <div class="col-md-5">
+            <label class="form-label small fw-semibold">Search (Invoice #, Pass #, Party, Crop, Vehicle #)</label>
+            <input type="text" name="q" class="form-control form-control-sm" value="{{ q }}" placeholder="e.g. TSL-0001, Wheat, LES-4890, Party Name...">
+        </div>
+
         <div class="col-md-3 d-flex align-items-end gap-2">
-            <button type="submit" class="btn btn-primary btn-sm fw-bold w-100"><i class="fas fa-search me-1"></i> Generate Report</button>
+            <button type="submit" class="btn btn-primary btn-sm fw-bold w-100">
+                <i class="fas fa-search me-1"></i> Generate Report
+            </button>
             <a href="{% url 'trading:reports' %}" class="btn btn-light btn-sm border">Reset</a>
         </div>
     </form>
 </div>
 
-<!-- Filtered Performance KPI Cards -->
+<!-- Filtered Summary KPI Cards -->
 <div class="row g-3 mb-4">
     <div class="col-md-3">
-        <div class="card p-3 border-0 shadow-sm rounded-3 bg-white border-start border-4 border-success">
-            <div class="text-muted small fw-bold text-uppercase">Gross Profit</div>
-            <div class="fs-4 fw-bold text-success font-monospace">+${{ stats.total_profit|intcomma }}</div>
-            <small class="text-muted">{{ stats.winning_trades_count }} Winning Trades</small>
-        </div>
-    </div>
-
-    <div class="col-md-3">
-        <div class="card p-3 border-0 shadow-sm rounded-3 bg-white border-start border-4 border-danger">
-            <div class="text-muted small fw-bold text-uppercase">Gross Loss</div>
-            <div class="fs-4 fw-bold text-danger font-monospace">-${{ stats.total_loss|intcomma }}</div>
-            <small class="text-muted">{{ stats.losing_trades_count }} Losing Trades</small>
-        </div>
-    </div>
-
-    <div class="col-md-3">
-        <div class="card p-3 border-0 shadow-sm rounded-3 bg-white border-start border-4 border-primary">
-            <div class="text-muted small fw-bold text-uppercase">Net Realized P&L</div>
-            <div class="fs-4 fw-bold font-monospace {% if stats.net_profit_loss >= 0 %}text-success{% else %}text-danger{% endif %}">
-                {% if stats.net_profit_loss >= 0 %}+{% endif %}${{ stats.net_profit_loss|intcomma }}
+        <div class="card p-3 border-0 shadow-sm rounded-3 bg-white border-start border-4 border-success h-100">
+            <div class="text-muted small fw-bold text-uppercase">Trading Sales Total</div>
+            <div class="fs-4 fw-bold text-success font-monospace">PKR {{ sales_summary.total_amount|intcomma }}</div>
+            <div class="small text-muted mt-1">
+                Paid: <strong class="text-dark">PKR {{ sales_summary.paid_amount|intcomma }}</strong> |
+                Bal: <strong class="text-danger">PKR {{ sales_summary.balance_amount|intcomma }}</strong>
             </div>
-            <small class="text-muted">Win Rate: <strong>{{ stats.win_rate }}%</strong></small>
+            <small class="text-muted">{{ sales_summary.count }} Invoices · {{ sales_summary.total_weight|intcomma }} Kg</small>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card p-3 border-0 shadow-sm rounded-3 bg-white border-start border-4 border-info">
-            <div class="text-muted small fw-bold text-uppercase">Total Capital Flow</div>
-            <div class="fs-6 font-monospace">Deposits: <strong class="text-success">${{ stats.total_deposits|intcomma }}</strong></div>
-            <div class="fs-6 font-monospace">Withdrawals: <strong class="text-danger">${{ stats.total_withdrawals|intcomma }}</strong></div>
+        <div class="card p-3 border-0 shadow-sm rounded-3 bg-white border-start border-4 border-primary h-100">
+            <div class="text-muted small fw-bold text-uppercase">Trading Purchases Total</div>
+            <div class="fs-4 fw-bold text-primary font-monospace">PKR {{ purchase_summary.total_amount|intcomma }}</div>
+            <div class="small text-muted mt-1">
+                Paid: <strong class="text-dark">PKR {{ purchase_summary.paid_amount|intcomma }}</strong> |
+                Bal: <strong class="text-warning text-dark">PKR {{ purchase_summary.balance_amount|intcomma }}</strong>
+            </div>
+            <small class="text-muted">{{ purchase_summary.count }} Invoices · {{ purchase_summary.total_weight|intcomma }} Kg</small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 border-0 shadow-sm rounded-3 bg-white border-start border-4 border-warning h-100">
+            <div class="text-muted small fw-bold text-uppercase">Trading Gate Passes</div>
+            <div class="fs-4 fw-bold text-dark font-monospace">{{ gatepass_summary.count }} Passes</div>
+            <div class="small text-muted mt-1">
+                Inward: <strong class="text-success">{{ gatepass_summary.inward_count }}</strong> |
+                Outward: <strong class="text-primary">{{ gatepass_summary.outward_count }}</strong>
+            </div>
+            <small class="text-muted">{{ gatepass_summary.total_bags|intcomma }} Bags · {{ gatepass_summary.total_net_weight|intcomma }} Kg Net</small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 border-0 shadow-sm rounded-3 bg-white border-start border-4 border-info h-100">
+            <div class="text-muted small fw-bold text-uppercase">
+                {% if party %}{{ party }} Total Ledger
+                {% elif party_type == 'buyer' %}Buyers Total Ledger
+                {% elif party_type == 'supplier' %}Suppliers Total Ledger
+                {% else %}Filtered Ledger Summary{% endif %}
+            </div>
+            <div class="fs-4 fw-bold text-info font-monospace">PKR {{ ledger_totals.total_amount|intcomma }}</div>
+            <div class="small text-muted mt-1">
+                Paid: <strong class="text-success">PKR {{ ledger_totals.total_paid|intcomma }}</strong>
+            </div>
+            <small class="fw-semibold {% if ledger_totals.total_balance > 0 %}text-danger{% elif ledger_totals.total_balance < 0 %}text-warning text-dark{% else %}text-success{% endif %}">
+                {{ ledger_totals.balance_label }}: PKR {{ ledger_totals.total_balance_abs|intcomma }}
+            </small>
         </div>
     </div>
 </div>
 
-<!-- Trades Performance Table -->
-<div class="card border-0 shadow-sm rounded-3 p-4 bg-white">
-    <h5 class="fw-bold text-dark mb-3"><i class="fas fa-list text-primary me-2"></i> Report Trades Log</h5>
+<!-- Quick View Tabs -->
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="?report_type=all&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}"
+       class="btn btn-sm {% if report_type == 'all' %}btn-dark fw-bold{% else %}btn-outline-dark{% endif %}">
+        <i class="fas fa-layer-group me-1"></i> All Reports
+    </a>
+    <a href="?report_type=ledger&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}"
+       class="btn btn-sm {% if report_type == 'ledger' %}btn-info text-white fw-bold{% else %}btn-outline-info{% endif %}">
+        <i class="fas fa-book me-1"></i> Party Ledger
+    </a>
+    <a href="?report_type=sales&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}"
+       class="btn btn-sm {% if report_type == 'sales' %}btn-success fw-bold{% else %}btn-outline-success{% endif %}">
+        <i class="fas fa-file-invoice-dollar me-1"></i> Sales Report ({{ sales_summary.count }})
+    </a>
+    <a href="?report_type=purchase&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}"
+       class="btn btn-sm {% if report_type == 'purchase' %}btn-primary fw-bold{% else %}btn-outline-primary{% endif %}">
+        <i class="fas fa-shopping-cart me-1"></i> Purchase Report ({{ purchase_summary.count }})
+    </a>
+    <a href="?report_type=gatepass&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}"
+       class="btn btn-sm {% if report_type == 'gatepass' %}btn-warning text-dark fw-bold{% else %}btn-outline-warning text-dark{% endif %}">
+        <i class="fas fa-truck me-1"></i> Gate Pass Report ({{ gatepass_summary.count }})
+    </a>
+</div>
+
+<!-- 1. BUYER / SUPPLIER LEDGER SECTION -->
+{% if report_type == 'all' or report_type == 'ledger' %}
+<div class="card border-0 shadow-sm rounded-3 p-4 bg-white mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+        <div>
+            <h5 class="fw-bold text-dark mb-0">
+                <i class="fas fa-book text-info me-2"></i>
+                {% if party %}
+                    Individual Party Ledger: <span class="text-primary">{{ party }}</span>
+                {% else %}
+                    Buyer & Supplier Ledger Summary
+                {% endif %}
+            </h5>
+            <small class="text-muted">
+                {% if party %}
+                    Showing complete filtered ledger statement and total amounts for {{ party }}.
+                {% else %}
+                    Select any Buyer or Supplier above or click "View Ledger" on a row to inspect their individual total ledger.
+                {% endif %}
+            </small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="?report_type={{ report_type|urlencode }}&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}&export=excel&export_section=ledger"
+               class="btn btn-sm btn-outline-success fw-semibold">
+                <i class="fas fa-file-excel me-1"></i> Ledger Excel
+            </a>
+            <a href="?report_type={{ report_type|urlencode }}&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}&export=pdf&export_section=ledger"
+               class="btn btn-sm btn-outline-danger fw-semibold" target="_blank">
+                <i class="fas fa-file-pdf me-1"></i> Ledger PDF
+            </a>
+        </div>
+    </div>
+
+    {% if party %}
+        <!-- Individual Party Ledger Totals Banner -->
+        <div class="row g-3 mb-3 p-3 bg-light rounded border mx-0">
+            <div class="col-md-3">
+                <div class="small text-muted fw-bold text-uppercase">Total Billed / Purchased</div>
+                <div class="fs-5 fw-bold font-monospace text-dark">PKR {{ ledger_totals.total_amount|intcomma }}</div>
+            </div>
+            <div class="col-md-3">
+                <div class="small text-muted fw-bold text-uppercase">Total Paid Amount</div>
+                <div class="fs-5 fw-bold font-monospace text-success">PKR {{ ledger_totals.total_paid|intcomma }}</div>
+            </div>
+            <div class="col-md-3">
+                <div class="small text-muted fw-bold text-uppercase">{{ ledger_totals.balance_label }}</div>
+                <div class="fs-5 fw-bold font-monospace {% if ledger_totals.total_balance > 0 %}text-danger{% elif ledger_totals.total_balance < 0 %}text-warning text-dark{% else %}text-success{% endif %}">
+                    PKR {{ ledger_totals.total_balance_abs|intcomma }}
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="small text-muted fw-bold text-uppercase">Total Crop Weight</div>
+                <div class="fs-5 fw-bold font-monospace text-primary">{{ ledger_totals.total_weight|intcomma }} Kg</div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Reference #</th>
+                        <th>Entry Type</th>
+                        <th>Crop / Particulars</th>
+                        <th class="text-end">Weight (Kg)</th>
+                        <th class="text-end">Debit (PKR)</th>
+                        <th class="text-end">Credit (PKR)</th>
+                        <th class="text-end">Running Balance (PKR)</th>
+                        <th class="text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in ledger_entries %}
+                        <tr>
+                            <td>{{ e.date }}</td>
+                            <td class="fw-bold"><a href="{{ e.url }}" class="text-decoration-none text-primary">{{ e.reference }}</a></td>
+                            <td>
+                                {% if 'Sales' in e.entry_type or 'Received' in e.entry_type %}
+                                    <span class="badge bg-success bg-opacity-75">{{ e.entry_type }}</span>
+                                {% else %}
+                                    <span class="badge bg-primary bg-opacity-75">{{ e.entry_type }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ e.crop_name }}</td>
+                            <td class="text-end font-monospace">{% if e.weight_kg > 0 %}{{ e.weight_kg|intcomma }}{% else %}-{% endif %}</td>
+                            <td class="text-end font-monospace text-danger">{% if e.debit > 0 %}{{ e.debit|intcomma }}{% else %}-{% endif %}</td>
+                            <td class="text-end font-monospace text-success">{% if e.credit > 0 %}{{ e.credit|intcomma }}{% else %}-{% endif %}</td>
+                            <td class="text-end font-monospace fw-bold">
+                                PKR {{ e.running_balance_abs|intcomma }}
+                                {% if ledger_totals.mode == 'combined' %}
+                                    <small class="text-muted">{% if e.running_balance > 0 %}(Rec){% elif e.running_balance < 0 %}(Pay){% endif %}</small>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                {% if e.status == 'Paid' %}
+                                    <span class="badge bg-success">Paid</span>
+                                {% elif e.status == 'Partial' %}
+                                    <span class="badge bg-warning text-dark">Partial</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Unpaid</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="9" class="text-center text-muted py-4">No ledger transactions found for {{ party }} matching the selected filters.</td></tr>
+                    {% endfor %}
+                </tbody>
+                {% if ledger_entries %}
+                <tfoot class="table-light fw-bold">
+                    <tr>
+                        <td colspan="4" class="text-end">TOTAL ({{ ledger_totals.entries_count }} Entries):</td>
+                        <td class="text-end font-monospace">{{ ledger_totals.total_weight|intcomma }} Kg</td>
+                        <td class="text-end font-monospace text-danger">PKR {{ ledger_totals.total_debit|intcomma }}</td>
+                        <td class="text-end font-monospace text-success">PKR {{ ledger_totals.total_credit|intcomma }}</td>
+                        <td class="text-end font-monospace text-dark">PKR {{ ledger_totals.total_balance_abs|intcomma }}</td>
+                        <td class="text-center small">{{ ledger_totals.balance_label }}</td>
+                    </tr>
+                </tfoot>
+                {% endif %}
+            </table>
+        </div>
+    {% else %}
+        <!-- Grouped Buyer & Supplier Ledger Summary Table -->
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Party Name</th>
+                        <th>Role</th>
+                        <th class="text-center">Invoices</th>
+                        <th class="text-end">Total Weight (Kg)</th>
+                        <th class="text-end">Total Amount (PKR)</th>
+                        <th class="text-end">Paid Amount (PKR)</th>
+                        <th class="text-end">Remaining Balance (PKR)</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in party_ledger_summary %}
+                        <tr>
+                            <td class="fw-bold text-dark">{{ r.party_name }}</td>
+                            <td>
+                                {% if r.role == 'Buyer' %}
+                                    <span class="badge bg-success">Buyer</span>
+                                {% else %}
+                                    <span class="badge bg-primary">Supplier</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center font-monospace">{{ r.invoice_count }}</td>
+                            <td class="text-end font-monospace">{{ r.total_weight|intcomma }}</td>
+                            <td class="text-end font-monospace fw-bold">PKR {{ r.total_amount|intcomma }}</td>
+                            <td class="text-end font-monospace text-success fw-semibold">PKR {{ r.paid_amount|intcomma }}</td>
+                            <td class="text-end font-monospace fw-bold {% if r.balance_amount > 0 %}text-danger{% else %}text-success{% endif %}">
+                                PKR {{ r.balance_amount|intcomma }}
+                            </td>
+                            <td class="text-center">
+                                <a href="?report_type=ledger&party_type={{ r.party_type|urlencode }}&party={{ r.party_name|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}"
+                                   class="btn btn-sm btn-outline-info fw-semibold">
+                                    <i class="fas fa-book-open me-1"></i> View Ledger
+                                </a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="8" class="text-center text-muted py-4">No buyer or supplier transactions found matching the selected filters.</td></tr>
+                    {% endfor %}
+                </tbody>
+                {% if party_ledger_summary %}
+                <tfoot class="table-light fw-bold">
+                    <tr>
+                        <td colspan="2" class="text-end">TOTAL ({{ party_ledger_summary|length }} Parties):</td>
+                        <td class="text-center font-monospace">{{ party_ledger_summary_totals.invoice_count }}</td>
+                        <td class="text-end font-monospace">{{ party_ledger_summary_totals.total_weight|intcomma }} Kg</td>
+                        <td class="text-end font-monospace">PKR {{ party_ledger_summary_totals.total_amount|intcomma }}</td>
+                        <td class="text-end font-monospace text-success">PKR {{ party_ledger_summary_totals.paid_amount|intcomma }}</td>
+                        <td class="text-end font-monospace text-danger">PKR {{ party_ledger_summary_totals.balance_amount|intcomma }}</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+                {% endif %}
+            </table>
+        </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- 2. TRADING SALES REPORT -->
+{% if report_type == 'all' or report_type == 'sales' %}
+<div class="card border-0 shadow-sm rounded-3 p-4 bg-white mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+        <div>
+            <h5 class="fw-bold text-dark mb-0"><i class="fas fa-file-invoice-dollar text-success me-2"></i> Trading Sales Report</h5>
+            <small class="text-muted">{{ sales_summary.count }} Sales Invoices | Total: PKR {{ sales_summary.total_amount|intcomma }}</small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="?report_type={{ report_type|urlencode }}&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}&export=excel&export_section=sales"
+               class="btn btn-sm btn-outline-success fw-semibold">
+                <i class="fas fa-file-excel me-1"></i> Sales Excel
+            </a>
+            <a href="?report_type={{ report_type|urlencode }}&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}&export=pdf&export_section=sales"
+               class="btn btn-sm btn-outline-danger fw-semibold" target="_blank">
+                <i class="fas fa-file-pdf me-1"></i> Sales PDF
+            </a>
+        </div>
+    </div>
+
     <div class="table-responsive">
-        <table class="table table-hover align-middle">
+        <table class="table table-hover align-middle mb-0">
             <thead class="table-dark">
                 <tr>
+                    <th>Invoice #</th>
                     <th>Date</th>
-                    <th>Account</th>
-                    <th>Symbol</th>
-                    <th>Market</th>
-                    <th>Type</th>
-                    <th>Lots</th>
-                    <th>Entry</th>
-                    <th>Exit</th>
-                    <th class="text-end">Net P/L ($)</th>
-                    <th>Status</th>
+                    <th>Buyer / Customer</th>
+                    <th>Phone</th>
+                    <th>Crop Particulars</th>
+                    <th class="text-end">Weight (Kg)</th>
+                    <th class="text-end">Rate / 40 Kg</th>
+                    <th class="text-end">Total Amount (PKR)</th>
+                    <th class="text-end">Paid (PKR)</th>
+                    <th class="text-end">Balance (PKR)</th>
+                    <th class="text-center">Status</th>
                 </tr>
             </thead>
             <tbody>
-                {% for t in trades %}
+                {% for s in sales_invoices %}
                     <tr>
-                        <td>{{ t.trade_date }}</td>
-                        <td>{{ t.account.name }}</td>
-                        <td class="fw-bold text-primary">{{ t.symbol }}</td>
-                        <td>{{ t.market_type }}</td>
-                        <td><span class="badge {% if t.direction == 'Buy' %}bg-success{% else %}bg-danger{% endif %}">{{ t.direction }}</span></td>
-                        <td class="font-monospace">{{ t.lot_size }}</td>
-                        <td class="font-monospace">{{ t.entry_price }}</td>
-                        <td class="font-monospace">{{ t.exit_price|default:"-" }}</td>
-                        <td class="text-end font-monospace fw-bold {% if t.net_profit > 0 %}text-success{% elif t.net_profit < 0 %}text-danger{% else %}text-muted{% endif %}">
-                            {% if t.net_profit > 0 %}+{% endif %}${{ t.net_profit|intcomma }}
+                        <td><a href="{% url 'trading:sales_detail' s.pk %}" class="fw-bold text-decoration-none text-primary">{{ s.invoice_number }}</a></td>
+                        <td>{{ s.date }}</td>
+                        <td class="fw-semibold">{{ s.customer_name }}</td>
+                        <td>{{ s.phone|default:"-" }}</td>
+                        <td>{{ s.crop_name|default:"Agricultural Crop" }}</td>
+                        <td class="text-end font-monospace">{{ s.crop_weight|intcomma }}</td>
+                        <td class="text-end font-monospace">{{ s.rate_per_40kg|intcomma }}</td>
+                        <td class="text-end font-monospace fw-bold">PKR {{ s.total_amount|intcomma }}</td>
+                        <td class="text-end font-monospace text-success fw-semibold">PKR {{ s.paid_amount|intcomma }}</td>
+                        <td class="text-end font-monospace fw-bold {% if s.balance_amount > 0 %}text-danger{% else %}text-success{% endif %}">
+                            PKR {{ s.balance_amount|intcomma }}
                         </td>
-                        <td><span class="badge bg-secondary">{{ t.status }}</span></td>
+                        <td class="text-center">
+                            {% if s.payment_status == 'Paid' %}
+                                <span class="badge bg-success">Paid</span>
+                            {% elif s.payment_status == 'Partial' %}
+                                <span class="badge bg-warning text-dark">Partial</span>
+                            {% else %}
+                                <span class="badge bg-danger">Unpaid</span>
+                            {% endif %}
+                        </td>
                     </tr>
                 {% empty %}
-                    <tr><td colspan="10" class="text-center text-muted py-4">No trading data found matching the selected report filters.</td></tr>
+                    <tr><td colspan="11" class="text-center text-muted py-4">No trading sales invoices found matching the selected filters.</td></tr>
                 {% endfor %}
             </tbody>
+            {% if sales_invoices %}
+            <tfoot class="table-light fw-bold">
+                <tr>
+                    <td colspan="5" class="text-end">SALES TOTAL ({{ sales_summary.count }} Invoices):</td>
+                    <td class="text-end font-monospace">{{ sales_summary.total_weight|intcomma }} Kg</td>
+                    <td></td>
+                    <td class="text-end font-monospace">PKR {{ sales_summary.total_amount|intcomma }}</td>
+                    <td class="text-end font-monospace text-success">PKR {{ sales_summary.paid_amount|intcomma }}</td>
+                    <td class="text-end font-monospace text-danger">PKR {{ sales_summary.balance_amount|intcomma }}</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+            {% endif %}
         </table>
     </div>
 </div>
+{% endif %}
+
+<!-- 3. TRADING PURCHASE REPORT -->
+{% if report_type == 'all' or report_type == 'purchase' %}
+<div class="card border-0 shadow-sm rounded-3 p-4 bg-white mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+        <div>
+            <h5 class="fw-bold text-dark mb-0"><i class="fas fa-shopping-cart text-primary me-2"></i> Trading Purchase Report</h5>
+            <small class="text-muted">{{ purchase_summary.count }} Purchase Invoices | Total: PKR {{ purchase_summary.total_amount|intcomma }}</small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="?report_type={{ report_type|urlencode }}&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}&export=excel&export_section=purchase"
+               class="btn btn-sm btn-outline-success fw-semibold">
+                <i class="fas fa-file-excel me-1"></i> Purchase Excel
+            </a>
+            <a href="?report_type={{ report_type|urlencode }}&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}&export=pdf&export_section=purchase"
+               class="btn btn-sm btn-outline-danger fw-semibold" target="_blank">
+                <i class="fas fa-file-pdf me-1"></i> Purchase PDF
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Invoice #</th>
+                    <th>Date</th>
+                    <th>Supplier / Grower</th>
+                    <th>Phone</th>
+                    <th>Crop Particulars</th>
+                    <th class="text-end">Weight (Kg)</th>
+                    <th class="text-end">Rate / 40 Kg</th>
+                    <th class="text-end">Total Amount (PKR)</th>
+                    <th class="text-end">Paid (PKR)</th>
+                    <th class="text-end">Balance (PKR)</th>
+                    <th class="text-center">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in purchase_invoices %}
+                    <tr>
+                        <td><a href="{% url 'trading:purchase_detail' p.pk %}" class="fw-bold text-decoration-none text-primary">{{ p.invoice_number }}</a></td>
+                        <td>{{ p.date }}</td>
+                        <td class="fw-semibold">{{ p.supplier_name }}</td>
+                        <td>{{ p.phone|default:"-" }}</td>
+                        <td>{{ p.crop_name|default:"Agricultural Crop" }}</td>
+                        <td class="text-end font-monospace">{{ p.crop_weight|intcomma }}</td>
+                        <td class="text-end font-monospace">{{ p.rate_per_40kg|intcomma }}</td>
+                        <td class="text-end font-monospace fw-bold">PKR {{ p.total_amount|intcomma }}</td>
+                        <td class="text-end font-monospace text-success fw-semibold">PKR {{ p.paid_amount|intcomma }}</td>
+                        <td class="text-end font-monospace fw-bold {% if p.balance_amount > 0 %}text-warning text-dark{% else %}text-success{% endif %}">
+                            PKR {{ p.balance_amount|intcomma }}
+                        </td>
+                        <td class="text-center">
+                            {% if p.payment_status == 'Paid' %}
+                                <span class="badge bg-success">Paid</span>
+                            {% elif p.payment_status == 'Partial' %}
+                                <span class="badge bg-warning text-dark">Partial</span>
+                            {% else %}
+                                <span class="badge bg-danger">Unpaid</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="11" class="text-center text-muted py-4">No trading purchase invoices found matching the selected filters.</td></tr>
+                {% endfor %}
+            </tbody>
+            {% if purchase_invoices %}
+            <tfoot class="table-light fw-bold">
+                <tr>
+                    <td colspan="5" class="text-end">PURCHASES TOTAL ({{ purchase_summary.count }} Invoices):</td>
+                    <td class="text-end font-monospace">{{ purchase_summary.total_weight|intcomma }} Kg</td>
+                    <td></td>
+                    <td class="text-end font-monospace">PKR {{ purchase_summary.total_amount|intcomma }}</td>
+                    <td class="text-end font-monospace text-success">PKR {{ purchase_summary.paid_amount|intcomma }}</td>
+                    <td class="text-end font-monospace text-warning text-dark">PKR {{ purchase_summary.balance_amount|intcomma }}</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+            {% endif %}
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- 4. TRADING GATE PASS REPORT -->
+{% if report_type == 'all' or report_type == 'gatepass' %}
+<div class="card border-0 shadow-sm rounded-3 p-4 bg-white mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+        <div>
+            <h5 class="fw-bold text-dark mb-0"><i class="fas fa-truck text-warning me-2"></i> Trading Gate Pass Report</h5>
+            <small class="text-muted">{{ gatepass_summary.count }} Gate Passes | Total Net Weight: {{ gatepass_summary.total_net_weight|intcomma }} KG</small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="?report_type={{ report_type|urlencode }}&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}&export=excel&export_section=gatepass"
+               class="btn btn-sm btn-outline-success fw-semibold">
+                <i class="fas fa-file-excel me-1"></i> Gate Pass Excel
+            </a>
+            <a href="?report_type={{ report_type|urlencode }}&party_type={{ party_type|urlencode }}&party={{ party|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}&status={{ status|urlencode }}&pass_type={{ pass_type|urlencode }}&q={{ q|urlencode }}&export=pdf&export_section=gatepass"
+               class="btn btn-sm btn-outline-danger fw-semibold" target="_blank">
+                <i class="fas fa-file-pdf me-1"></i> Gate Pass PDF
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Pass #</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Vehicle / Truck #</th>
+                    <th>Driver</th>
+                    <th>Party Name</th>
+                    <th>Seed Variety / Lot</th>
+                    <th class="text-end">Bags</th>
+                    <th class="text-end">Gross Wt (KG)</th>
+                    <th class="text-end">Tare Wt (KG)</th>
+                    <th class="text-end">Net Wt (KG)</th>
+                    <th class="text-center">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for g in gate_passes %}
+                    <tr>
+                        <td><a href="{% url 'trading:gatepass_detail' g.pk %}" class="fw-bold text-decoration-none text-primary">{{ g.pass_number }}</a></td>
+                        <td>
+                            {% if g.pass_type == 'Inward' %}
+                                <span class="badge bg-success">Inward</span>
+                            {% else %}
+                                <span class="badge bg-primary">Outward</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ g.date }}</td>
+                        <td class="font-monospace fw-bold">{{ g.vehicle_no }}</td>
+                        <td>{{ g.driver_name|default:"-" }}</td>
+                        <td class="fw-semibold">{{ g.party_name }}</td>
+                        <td>{{ g.seed_item }}</td>
+                        <td class="text-end font-monospace">{{ g.bags_qty|intcomma }}</td>
+                        <td class="text-end font-monospace">{{ g.gross_weight|intcomma }}</td>
+                        <td class="text-end font-monospace">{{ g.tare_weight|intcomma }}</td>
+                        <td class="text-end font-monospace fw-bold text-success">{{ g.net_weight|intcomma }} KG</td>
+                        <td class="text-center"><span class="badge bg-secondary">{{ g.status }}</span></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="12" class="text-center text-muted py-4">No trading gate passes found matching the selected filters.</td></tr>
+                {% endfor %}
+            </tbody>
+            {% if gate_passes %}
+            <tfoot class="table-light fw-bold">
+                <tr>
+                    <td colspan="7" class="text-end">GATE PASS TOTAL ({{ gatepass_summary.count }} Passes):</td>
+                    <td class="text-end font-monospace">{{ gatepass_summary.total_bags|intcomma }}</td>
+                    <td class="text-end font-monospace">{{ gatepass_summary.total_gross_weight|intcomma }}</td>
+                    <td class="text-end font-monospace">{{ gatepass_summary.total_tare_weight|intcomma }}</td>
+                    <td class="text-end font-monospace text-success">{{ gatepass_summary.total_net_weight|intcomma }} KG</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+            {% endif %}
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const roleSelect = document.getElementById('id_party_type');
+    const partySelect = document.getElementById('id_party_select');
+    if (!roleSelect || !partySelect) return;
+
+    function filterPartyOptions() {
+        const role = roleSelect.value;
+        const options = partySelect.querySelectorAll('option');
+        options.forEach(function (opt) {
+            if (!opt.value) {
+                opt.hidden = false;
+                return;
+            }
+            const isBuyer = opt.dataset.buyer === '1';
+            const isSupplier = opt.dataset.supplier === '1';
+            if (role === 'buyer') {
+                opt.hidden = !isBuyer;
+            } else if (role === 'supplier') {
+                opt.hidden = !isSupplier;
+            } else {
+                opt.hidden = false;
+            }
+        });
+        const selectedOpt = partySelect.options[partySelect.selectedIndex];
+        if (selectedOpt && selectedOpt.hidden) {
+            partySelect.value = '';
+        }
+    }
+
+    roleSelect.addEventListener('change', filterPartyOptions);
+    filterPartyOptions();
+});
+</script>
 {% endblock %}

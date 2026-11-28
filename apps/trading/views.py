@@ -21,6 +21,11 @@ from .forms import (
     TradingSalesInvoiceForm, TradingPurchaseInvoiceForm, TradingGatePassForm
 )
 from .services import calculate_trading_stats
+from .report_utils import (
+    get_trading_report_context,
+    export_trading_report_excel,
+    export_trading_report_pdf,
+)
 from apps.accounts.views import log_activity, AdminRequiredMixin
 from apps.reports.excel_generator import render_to_excel
 from apps.reports.pdf_generator import render_to_pdf
@@ -748,50 +753,29 @@ class TradingReportsView(LoginRequiredMixin, TradingAccessRequiredMixin, View):
     template_name = 'trading/reports.html'
 
     def get(self, request):
-        acc_id = request.GET.get('account')
-        date_from = request.GET.get('date_from')
-        date_to = request.GET.get('date_to')
-        market_type = request.GET.get('market_type')
-        symbol = request.GET.get('symbol')
-        direction = request.GET.get('direction')
-        status = request.GET.get('status')
+        context = get_trading_report_context(request)
+        export_fmt = request.GET.get('export', '').strip().lower()
+        export_section = request.GET.get('export_section', '').strip().lower() or None
 
-        accounts = TradingAccount.objects.filter(is_active=True)
-        stats = calculate_trading_stats(
-            account_id=acc_id, date_from=date_from, date_to=date_to,
-            market_type=market_type, symbol=symbol, direction=direction, status=status
-        )
+        if export_fmt == 'excel':
+            log_activity(
+                request.user,
+                'EXPORT',
+                'Trading',
+                f"Exported Trading Report ({export_section or context['report_type']}) to Excel",
+                request,
+            )
+            return export_trading_report_excel(context, section=export_section)
+        if export_fmt == 'pdf':
+            log_activity(
+                request.user,
+                'EXPORT',
+                'Trading',
+                f"Exported Trading Report ({export_section or context['report_type']}) to PDF",
+                request,
+            )
+            return export_trading_report_pdf(context, section=export_section)
 
-        trades = Trade.objects.select_related('account').all()
-        if acc_id:
-            trades = trades.filter(account_id=acc_id)
-        if date_from:
-            trades = trades.filter(trade_date__gte=date_from)
-        if date_to:
-            trades = trades.filter(trade_date__lte=date_to)
-        if market_type:
-            trades = trades.filter(market_type=market_type)
-        if symbol:
-            trades = trades.filter(symbol__icontains=symbol)
-        if direction:
-            trades = trades.filter(direction=direction)
-        if status:
-            trades = trades.filter(status=status)
-
-        trades = trades.order_by('-trade_date')[:100]
-
-        context = {
-            'accounts': accounts,
-            'stats': stats,
-            'trades': trades,
-            'acc_id': acc_id,
-            'date_from': date_from,
-            'date_to': date_to,
-            'market_type': market_type,
-            'symbol': symbol,
-            'direction': direction,
-            'status': status,
-        }
         return render(request, self.template_name, context)
 
 
