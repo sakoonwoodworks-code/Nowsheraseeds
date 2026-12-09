@@ -216,6 +216,7 @@ class Trade(models.Model):
 class TradingSalesInvoice(models.Model):
     STATUS_CHOICES = [
         ('Paid', 'Paid'),
+        ('Overpaid', 'Overpaid'),
         ('Partial', 'Partially Paid'),
         ('Unpaid', 'Unpaid'),
     ]
@@ -258,9 +259,11 @@ class TradingSalesInvoice(models.Model):
 
         tot = Decimal(str(self.total_amount or 0))
         pd = Decimal(str(self.paid_amount or 0))
-        self.balance_amount = max(Decimal('0.00'), tot - pd)
+        self.balance_amount = tot - pd
 
-        if self.balance_amount <= Decimal('0.00') and tot > 0:
+        if pd > tot:
+            self.payment_status = 'Overpaid'
+        elif self.balance_amount <= Decimal('0.00') and tot > 0:
             self.payment_status = 'Paid'
         elif pd > Decimal('0.00') and self.balance_amount > Decimal('0.00'):
             self.payment_status = 'Partial'
@@ -340,6 +343,7 @@ class TradingSalesItem(models.Model):
 class TradingPurchaseInvoice(models.Model):
     STATUS_CHOICES = [
         ('Paid', 'Paid'),
+        ('Overpaid', 'Overpaid'),
         ('Partial', 'Partially Paid'),
         ('Unpaid', 'Unpaid'),
     ]
@@ -382,9 +386,11 @@ class TradingPurchaseInvoice(models.Model):
 
         tot = Decimal(str(self.total_amount or 0))
         pd = Decimal(str(self.paid_amount or 0))
-        self.balance_amount = max(Decimal('0.00'), tot - pd)
+        self.balance_amount = tot - pd
 
-        if self.balance_amount <= Decimal('0.00') and tot > 0:
+        if pd > tot:
+            self.payment_status = 'Overpaid'
+        elif self.balance_amount <= Decimal('0.00') and tot > 0:
             self.payment_status = 'Paid'
         elif pd > Decimal('0.00') and self.balance_amount > Decimal('0.00'):
             self.payment_status = 'Partial'

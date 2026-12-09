@@ -70,7 +70,9 @@
             <div class="p-3 bg-light rounded border h-100">
                 <div class="d-flex justify-content-between mb-1">
                     <span class="text-muted small">Payment Status:</span>
-                    {% if invoice.payment_status == 'Paid' %}
+                    {% if invoice.payment_status == 'Overpaid' %}
+                        <span class="badge bg-info text-dark">OVERPAID</span>
+                    {% elif invoice.payment_status == 'Paid' %}
                         <span class="badge bg-success">PAID IN FULL</span>
                     {% elif invoice.payment_status == 'Partial' %}
                         <span class="badge bg-warning text-dark">PARTIALLY PAID</span>
@@ -87,8 +89,13 @@
                     <strong class="font-monospace text-success">PKR {{ invoice.paid_amount|intcomma }}</strong>
                 </div>
                 <div class="d-flex justify-content-between border-top pt-1">
-                    <span class="fw-bold small">Balance Payable:</span>
-                    <strong class="font-monospace text-danger fs-6">PKR {{ invoice.balance_amount|intcomma }}</strong>
+                    {% if invoice.balance_amount < 0 %}
+                        <span class="fw-bold small text-info">Overpaid Balance:</span>
+                        <strong class="font-monospace text-info fs-6">PKR {{ invoice.balance_amount|intcomma }}</strong>
+                    {% else %}
+                        <span class="fw-bold small">Balance Payable:</span>
+                        <strong class="font-monospace text-danger fs-6">PKR {{ invoice.balance_amount|intcomma }}</strong>
+                    {% endif %}
                 </div>
             </div>
         </div>

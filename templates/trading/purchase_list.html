@@ -62,6 +62,7 @@
                 <option value="Unpaid" {% if status == 'Unpaid' %}selected{% endif %}>Unpaid</option>
                 <option value="Partial" {% if status == 'Partial' %}selected{% endif %}>Partially Paid</option>
                 <option value="Paid" {% if status == 'Paid' %}selected{% endif %}>Paid</option>
+                <option value="Overpaid" {% if status == 'Overpaid' %}selected{% endif %}>Overpaid</option>
             </select>
         </div>
         <div class="col-md-8 mt-2">
@@ -110,12 +111,18 @@
                                 <span class="badge bg-warning text-dark px-2 py-1 fs-6">
                                     PKR {{ p.balance_amount|intcomma }}
                                 </span>
+                            {% elif p.balance_amount < 0 %}
+                                <span class="badge bg-info text-dark px-2 py-1 fs-6" title="Overpaid / Remaining Credit">
+                                    PKR {{ p.balance_amount|intcomma }}
+                                </span>
                             {% else %}
                                 <span class="text-success small fw-bold">0.00 (Cleared)</span>
                             {% endif %}
                         </td>
                         <td class="text-center">
-                            {% if p.payment_status == 'Paid' %}
+                            {% if p.payment_status == 'Overpaid' %}
+                                <span class="badge bg-info text-dark">Overpaid</span>
+                            {% elif p.payment_status == 'Paid' %}
                                 <span class="badge bg-success">Paid</span>
                             {% elif p.payment_status == 'Partial' %}
                                 <span class="badge bg-warning text-dark">Partially Paid</span>
