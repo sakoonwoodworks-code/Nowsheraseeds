@@ -147,11 +147,11 @@ elif _db_name:
         }
     }
 else:
-    # Local development: keep using SQLite
+    # Local development / standalone desktop: keep using SQLite
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': Path(os.environ.get('SQLITE_DB_PATH', str(BASE_DIR / 'db.sqlite3'))),
             'OPTIONS': {
                 'timeout': 60,
                 'init_command': 'PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=60000;',
@@ -205,7 +205,7 @@ STORAGES = {
 # MEDIA FILES
 # ---------------------------------------------------------------------------
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = Path(os.environ.get('MEDIA_ROOT', str(BASE_DIR / 'media')))
 
 # ---------------------------------------------------------------------------
 # AUTHENTICATION
