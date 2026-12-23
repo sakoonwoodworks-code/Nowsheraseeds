@@ -27,7 +27,7 @@ hiddenimports += collect_submodules('reportlab')
 hiddenimports += collect_submodules('openpyxl')
 hiddenimports += collect_submodules('qrcode')
 hiddenimports += collect_submodules('dj_database_url')
-hiddenimports += ['pandas', 'PIL', 'PIL.Image', 'PIL.ImageDraw', 'PIL.ImageFont', 'sqlite3', '_sqlite3']
+hiddenimports += ['pandas', 'PIL', 'PIL.Image', 'PIL.ImageDraw', 'PIL.ImageFont', 'sqlite3', '_sqlite3', 'pymysql', 'cryptography', 'sql_importer']
 
 excludes = [
     'torch', 'torchvision', 'torchaudio', 'transformers', 'diffusers',
