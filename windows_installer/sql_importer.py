@@ -333,13 +333,25 @@ def import_mysql_dump_to_sqlite(sql_path, target_db_path, migrate_fn=None):
     # Backup existing db before replacing
     if target_db_path.exists():
         backup_path = target_db_path.with_suffix('.sqlite3.bak')
-        shutil.copy2(target_db_path, backup_path)
+        try:
+            shutil.copy2(target_db_path, backup_path)
+        except Exception:
+            pass
 
-    # Remove SQLite WAL/SHM sidecar files if present
-    for ext in ('-wal', '-shm', '-journal'):
-        sidecar = Path(str(target_db_path) + ext)
-        if sidecar.exists():
-            sidecar.unlink()
+    # Use SQLite online backup API to replace target_db_path safely without
+    # triggering Windows file-lock errors ([WinError 32]) on -wal/-shm sidecars.
+    src_conn = sqlite3.connect(str(staging_db))
+    dst_conn = sqlite3.connect(str(target_db_path), timeout=30)
+    try:
+        src_conn.backup(dst_conn)
+    finally:
+        dst_conn.close()
+        src_conn.close()
 
-    shutil.move(str(staging_db), str(target_db_path))
+    if staging_db.exists():
+        try:
+            staging_db.unlink()
+        except Exception:
+            pass
+
     return len(tables_loaded), rows_loaded

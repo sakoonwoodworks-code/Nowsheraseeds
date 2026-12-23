@@ -250,11 +250,18 @@ def main():
         root.update_idletasks()
 
         try:
+            import gc
             from django.db import connections
             from django.core.management import call_command
             from sql_importer import import_mysql_dump_to_sqlite
 
+            try:
+                with connections['default'].cursor() as c:
+                    c.execute('PRAGMA wal_checkpoint(TRUNCATE);')
+            except Exception:
+                pass
             connections.close_all()
+            gc.collect()
 
             def migrate_staging(staging_db_path):
                 import sqlite3
